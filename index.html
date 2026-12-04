@@ -1,117 +1,1856 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>AFF 工具箱 — 我的世界工具箱｜存档转模型·渲染·剪辑（Android）</title>
-<meta name="description" content="AFF 工具箱（AshenFlame Foundry）：Java、基岩、网易存档导出带贴图 OBJ，真实世界生成、Blender 离线渲染、Mine-imator 动画与 OpenCut 视频剪辑。Android 8.0+ 免费下载。">
-<meta name="keywords" content="AFF工具箱, 我的世界工具箱, MC工具箱, 存档转模型, Minecraft OBJ导出, 基岩转Java, 离线种子地图, Blender手机渲染, 视频剪辑, MC创作工具">
-<meta name="author" content="AshenFlame Foundry">
-<meta name="msvalidate.01" content="213AA91B19479FCCCD53052372A404ED">
-<link rel="canonical" href="https://151shi23.github.io/ACE-.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="AFF 工具箱">
-<meta property="og:title" content="AFF 工具箱 — 把 Minecraft 创作，装进一部手机。">
-<meta property="og:description" content="存档导出、真实世界生成、Blender 渲染、Mine-imator 动画与 OpenCut 剪辑在同一台 Android 设备完成。">
-<meta property="og:url" content="https://151shi23.github.io/ACE-.github.io/">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://151shi23.github.io/ACE-.github.io/assets/toolbox-home.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#08090a">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AFF · AshenFlame Foundry — 把整座世界，熔进一台手机</title>
+<meta name="description" content="AFF 工具箱：46 个本机工具、132 个收录站点。光追渲染引擎、离线视频剪辑、本地 Blender、AI 动画助手、非真人操控检测。Android 8.0+。">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.png">
+<script>
+/* 合并入口：PC 走一镜到底（index3d.html），手机走翻页版（本页）。
+   ?v=page 强制本页，?v=3d 强制一镜到底 */
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('v')==='page')return;
+  var mobile=innerWidth<=820||(matchMedia('(pointer:coarse)').matches&&innerWidth<1024);
+  if(!mobile)location.replace('index3d.html'+(location.hash||''));
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="preload" href="assets/liquidGL.js" as="script">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Unbounded:wght@300;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08090a;--ink:#f5f5f5;--muted:#9a9d9f;--faint:#5f6467;--line:rgba(245,245,245,.18);--line-soft:rgba(245,245,245,.09);--green:#77d07f;--red:#ff7b72;--lens-z:30;--ease:cubic-bezier(.25,1,.5,1);--fast:150ms;--ui:200ms;--base:250ms;--slow:350ms;--entrance:600ms;--emphasis:900ms}
-*{box-sizing:border-box;margin:0;padding:0}html,body{width:100%;height:100%;overflow:hidden}html{scroll-behavior:auto}body{background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;line-height:1.6}h1,h2,h3{text-wrap:balance;letter-spacing:-.045em;font-weight:750}p{text-wrap:pretty}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}img{display:block}::selection{background:#fff;color:#08090a}:focus-visible{outline:2px solid #fff;outline-offset:4px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.skip{position:fixed;left:16px;top:-80px;z-index:200;background:#fff;color:#08090a;padding:9px 14px}.skip:focus{top:12px}
-.scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#08090a}.scene-grid{position:absolute;inset:-10%;background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:88px 88px;opacity:.7}.scene-drift{position:absolute;inset:0;will-change:transform}.scene-word{position:absolute;white-space:nowrap;font-size:clamp(90px,17vw,250px);line-height:.82;font-weight:800;letter-spacing:-.08em;color:rgba(245,245,245,.075)}.scene-word.one{left:4vw;top:12vh}.scene-word.two{right:-4vw;top:42vh}.scene-word.three{left:18vw;bottom:8vh}.scene-label{position:absolute;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:8px;letter-spacing:.12em;color:rgba(245,245,245,.22);white-space:nowrap}.scene-label.a{left:8vw;top:35vh}.scene-label.b{right:12vw;top:27vh}.scene-label.c{left:28vw;bottom:27vh}.scene-rule{position:absolute;height:1px;background:rgba(245,245,245,.12)}.scene-rule.one{left:0;right:0;top:27vh}.scene-rule.two{left:0;right:0;top:73vh}.scene-rule.three{top:0;bottom:0;left:63vw}
-.deck{position:fixed;inset:0;z-index:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none}.deck::-webkit-scrollbar{display:none}.panel{width:100vw;min-width:100vw;height:100dvh;flex:none;scroll-snap-align:start;scroll-snap-stop:always;padding:108px 64px 116px;display:flex;align-items:center}.panel-inner{width:min(1220px,100%);margin:0 auto;min-width:0}.panel-label{display:flex;align-items:center;gap:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:24px}.panel-label i{width:5px;height:5px;border-radius:50%;background:var(--green)}.panel-title{font-size:clamp(44px,5.4vw,76px);line-height:1.08}.panel-copy{font-size:15px;color:var(--muted);max-width:590px;margin-top:22px}
-.lg{position:relative;z-index:var(--lens-z);border-radius:22px}.lg>*{position:relative;z-index:2;pointer-events:auto}.lg.nav-lens{position:fixed;top:22px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 44px));padding:12px 16px}.nav-content{display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}.brand-mark{width:28px;height:28px;border-radius:8px;background:#fff;color:#08090a;display:grid;place-items:center;font-size:14px;font-weight:800}.brand-name{font-size:13px;font-weight:700}.nav-links{display:flex;gap:22px;margin-left:auto}.nav-links button{font-size:11px;color:var(--muted);transition:color var(--base) var(--ease)}.nav-links button:hover,.nav-links button.active{color:var(--ink)}.nav-download{font-size:11px;font-weight:700;border:1px solid var(--line);padding:8px 13px;transition:background var(--base) var(--ease),color var(--base) var(--ease)}.nav-download:hover{background:#fff;color:#08090a}
-.cover-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(390px,.95fr);gap:70px;align-items:center}.cover-overline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:22px}.cover-title{font-size:clamp(58px,7.4vw,104px);line-height:1.02;letter-spacing:-.075em}.cover-title span{display:block}.cover-title .outline{color:transparent;-webkit-text-stroke:1px rgba(245,245,245,.72)}.cover-subtitle{font-size:15px;color:var(--muted);max-width:530px;margin-top:26px}.cover-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}.btn{min-height:46px;padding:0 20px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:14px;font-size:12px;font-weight:700;transition:background var(--base) var(--ease),color var(--base) var(--ease),transform var(--base) var(--ease)}.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(0) scale(.98)}.btn.solid{background:#fff;color:#08090a;border-color:#fff}.btn.solid:hover{background:var(--muted);color:#08090a}.btn.line:hover{background:rgba(255,255,255,.1)}.arrow{font-size:16px}.pipeline-card{min-height:390px;padding:26px;display:grid;grid-template-rows:auto 1fr auto}.pipeline-head{display:flex;justify-content:space-between;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:8px;color:var(--muted)}.pipeline-head span:last-child{color:var(--green)}.pipeline-list{display:grid;align-content:center;gap:10px}.pipeline-item{height:54px;display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:12px;border-bottom:1px solid var(--line-soft);font-size:11px}.pipeline-item b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:8px;font-weight:500;color:var(--muted)}.pipeline-item em{font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:8px;color:var(--green)}.pipeline-foot{display:flex;justify-content:space-between;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:7px;color:var(--faint)}
-.workflow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:38px}.workflow-card{min-height:300px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}.workflow-number{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;color:var(--muted)}.workflow-card h3{font-size:21px;margin-top:28px}.workflow-card p{font-size:11px;color:var(--muted);line-height:1.75;margin-top:10px}.workflow-format{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:7px;color:var(--ink);border-top:1px solid var(--line-soft);padding-top:12px}
-.tools-layout{display:grid;grid-template-columns:minmax(0,.72fr) minmax(520px,1.28fr);gap:40px;align-items:end}.tools-panel{height:490px;padding:22px;display:grid;grid-template-rows:auto auto 1fr auto}.tools-search{height:44px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.tools-search span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:8px;color:var(--muted)}.tools-search input{width:100%;border:0;outline:0;background:transparent;font-size:12px}.tools-search input::placeholder{color:var(--faint)}.tools-filters{display:flex;gap:6px;margin:14px 0}.tools-filters button{height:30px;padding:0 11px;border:1px solid var(--line);font-size:9px;color:var(--muted);transition:background var(--ui) var(--ease),color var(--ui) var(--ease)}.tools-filters button.active{background:#fff;color:#08090a}.tools-list{overflow:auto;scrollbar-width:none}.tools-list::-webkit-scrollbar{display:none}.tool-row{min-height:58px;display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:12px;border-bottom:1px solid var(--line-soft);font-size:11px}.tool-row[hidden]{display:none}.tool-row b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:7px;color:var(--faint);font-weight:500}.tool-row small{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:7px;color:var(--muted)}.tools-status{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:7px;color:var(--faint);padding-top:10px;border-top:1px solid var(--line-soft)}
-.release-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(520px,1.2fr);gap:70px;align-items:center}.release-number{font-size:clamp(130px,18vw,250px);line-height:.75;font-weight:800;letter-spacing:-.09em}.release-meta{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:8px;color:var(--muted);margin-top:20px}.release-card{min-height:360px;padding:28px;display:grid;align-content:center;gap:0}.release-item{padding:19px 0;border-bottom:1px solid var(--line-soft)}.release-item:last-child{border:0}.release-item span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:7px;color:var(--green);letter-spacing:.1em}.release-item h3{font-size:16px;margin-top:7px}.release-item p{font-size:11px;color:var(--muted);margin-top:5px}
-.download-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.85fr);gap:70px;align-items:center}.download-card{height:560px;padding:22px;display:grid;grid-template-columns:1fr;place-items:center}.download-card img{width:min(230px,100%);height:100%;object-fit:cover;object-position:top;border:1px solid var(--line)}.download-points{margin-top:32px;border-top:1px solid var(--line)}.download-point{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line-soft);font-size:11px}.download-point b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:7px;color:var(--green);padding-top:3px}
-.pager{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:var(--lens-z);padding:8px}.pager-content{display:flex;gap:5px}.pager button{width:54px;height:34px;display:grid;place-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:8px;color:var(--muted);transition:background var(--ui) var(--ease),color var(--ui) var(--ease)}.pager button:hover,.pager button.active{background:#fff;color:#08090a}
-.hint{position:fixed;right:28px;bottom:28px;z-index:10;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:7px;color:var(--faint);letter-spacing:.1em}.fallback-note{position:fixed;left:28px;bottom:28px;z-index:10;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:7px;color:var(--faint);opacity:0;transition:opacity var(--slow) var(--ease)}.fallback-note.show{opacity:1}
-@media(max-width:1050px){.panel{padding:100px 34px 116px}.cover-grid,.tools-layout,.release-layout,.download-layout{grid-template-columns:1fr;gap:34px}.workflow-grid{grid-template-columns:repeat(2,1fr)}.pipeline-card{min-height:330px}.tools-panel{height:430px}.nav-links{gap:16px}.release-number{font-size:160px}}
-@media(max-width:700px){.lg.nav-lens{top:10px;width:calc(100% - 20px);padding:8px 10px}.brand-name{font-size:11px}.nav-links{display:none}.nav-download{margin-left:auto;padding:7px 9px;font-size:10px}.panel{padding:112px 18px 126px}.panel-label{font-size:8px;margin-bottom:18px}.panel-title{font-size:36px}.panel-copy{font-size:12px}.cover-title{font-size:46px;line-height:1.04}.cover-overline{font-size:7px;margin-bottom:14px}.cover-subtitle{font-size:12px;margin-top:20px}.cover-actions{gap:8px}.cover-actions .btn{width:100%;justify-content:space-between}.workflow-grid{grid-template-columns:1fr;gap:10px}.workflow-card{min-height:190px;padding:18px}.workflow-card h3{font-size:17px;margin-top:10px}.workflow-card p{font-size:10px}.tools-layout{gap:24px}.tools-panel{height:430px;padding:14px}.release-layout{gap:24px}.release-number{font-size:110px}.release-card{min-height:320px;padding:18px}.release-item{padding:14px 0}.release-item h3{font-size:15px}.download-layout{gap:24px}.download-card{height:430px}.download-card img{width:190px}.download-points{margin-top:20px}.pager{bottom:10px}.pager button{width:44px;height:30px}.hint{right:14px;bottom:58px}.fallback-note{left:14px;bottom:58px}}
-@media(prefers-reduced-motion:no-preference){.js .enter{opacity:0;transform:translateY(18px)}.js .enter.in{opacity:1;transform:none;transition:opacity var(--entrance) var(--ease),transform var(--entrance) var(--ease);transition-delay:calc(var(--i,0)*90ms)}}
-@media(prefers-reduced-motion:reduce){.js .enter{opacity:1;transform:none}.scene-drift{transform:none!important}}
+/* ============================================================ 0. 令牌
+   设计律（照抄 App 的 MwTokens）：纯黑打底 · 白色流光是唯一光源 · 玻璃是次界面 */
+:root{
+  --bg:#000; --fg:#fff;
+  --dim:rgba(255,255,255,.62); --dim2:rgba(255,255,255,.36); --dim3:rgba(255,255,255,.18);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.085);
+  --free:#4FBF7B; --paid:#59A8FF; --limit:#E09551;   /* App 内三档档位色 */
+  --r:22px; --r2:14px;
+  --pad:clamp(20px,5vw,88px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+  --disp:"Unbounded","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:#000;-webkit-text-size-adjust:100%;
+  scroll-snap-type:y mandatory;scroll-padding-top:0;scrollbar-gutter:stable}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--sans);
+  font-weight:400; line-height:1.6; overflow-x:clip;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+::selection{background:#fff;color:#000}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.3)}
+
+/* ============================================================ 1. 全局流光（唯一光源） */
+#flow{position:fixed;inset:-30% -60%;pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:.5}
+#flow::before,#flow::after{content:"";position:absolute;inset:0}
+#flow::before{
+  background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.10) 49%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.10) 51%,transparent 58%);
+  transform:translateX(-60%) rotate(-8deg); animation:sweep 11s linear infinite;
+}
+#flow::after{
+  background:radial-gradient(60% 40% at 50% 0%,rgba(255,255,255,.10),transparent 70%);
+}
+@keyframes sweep{0%{transform:translateX(-70%) rotate(-8deg)}100%{transform:translateX(70%) rotate(-8deg)}}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.035;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ============================================================ 2. 液态玻璃 */
+.glass{
+  position:relative; background:var(--glass);
+  backdrop-filter:blur(22px) saturate(180%); -webkit-backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.03), 0 30px 80px -30px rgba(0,0,0,.9);
+  transition:border-color .5s var(--ease), background .5s var(--ease), transform .6s var(--ease);
+}
+.glass::after{ /* 折射高光带 */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 34%,transparent 66%,rgba(255,255,255,.06));
+  opacity:.5;transition:opacity .5s var(--ease);
+}
+.glass:hover{border-color:var(--line2);background:var(--glass2)}
+.glass:hover::after{opacity:1}
+@supports (backdrop-filter:url(#x)){
+  .glass:hover{backdrop-filter:url(#lens) blur(20px) saturate(200%);-webkit-backdrop-filter:url(#lens) blur(20px) saturate(200%)}
+}
+
+/* ============================================================ 3. 预载 */
+#pre{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
+#pre.done{opacity:0;visibility:hidden}
+#pre .bar{width:min(420px,62vw);height:1px;background:rgba(255,255,255,.14);position:relative;overflow:hidden}
+#pre .bar i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0);transition:transform .25s linear}
+#pre .num{position:absolute;bottom:calc(50% - 70px);left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.32em;color:var(--dim2)}
+#pre .mark{position:absolute;top:calc(50% - 96px);left:50%;transform:translateX(-50%);font-family:var(--disp);font-weight:900;font-size:13px;letter-spacing:.5em;color:var(--dim2);text-indent:.5em}
+
+/* ---- 开场：一个方块从黑暗里自己拼起来 ---- */
+#pre .cube{position:absolute;top:calc(50% - 46px);left:50%;width:74px;height:74px;margin:-37px 0 0 -37px;
+  transform-style:preserve-3d;perspective:900px;animation:cubespin 7s linear infinite}
+#pre .cube .fw{position:absolute;inset:0;transform-style:preserve-3d}
+#pre .cube .fw i{position:absolute;inset:0;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.05);
+  box-shadow:0 0 30px rgba(255,255,255,.12) inset;animation:facein 1.05s var(--ease) backwards;animation-delay:calc(var(--i)*.09s)}
+@keyframes facein{from{opacity:0;transform:translateZ(460px) rotateX(50deg) rotateY(40deg) scale(.15)}}
+@keyframes cubespin{0%{transform:rotateX(-24deg) rotateY(0deg)}100%{transform:rotateX(-24deg) rotateY(360deg)}}
+#pre.done .cube{animation:cubeout 1s var(--ease) forwards}
+@keyframes cubeout{to{transform:rotateX(-24deg) rotateY(400deg) scale(7);opacity:0}}
+
+/* ---- 3D 舞台：街头模型 ---- */
+#street{position:relative;min-height:100svh;overflow:hidden;z-index:3;scroll-snap-align:start;scroll-snap-stop:always;
+  display:flex;flex-direction:column;justify-content:flex-end;background:#000}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#gl:active{cursor:grabbing}
+#street .vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 60% at 50% 46%,transparent 40%,rgba(0,0,0,.72) 100%),
+             linear-gradient(180deg,#000 0%,transparent 16%,transparent 62%,#000 100%)}
+#street .txt{position:relative;z-index:2;width:100%;max-width:1440px;margin:0 auto;padding:0 var(--pad) clamp(44px,7vh,84px);pointer-events:none}
+#street .txt>*{pointer-events:auto}
+#street .hint{position:absolute;top:calc(50% - 40px);right:var(--pad);z-index:2;font-family:var(--mono);font-size:10px;
+  letter-spacing:.3em;color:var(--dim3);writing-mode:vertical-rl;text-transform:uppercase;pointer-events:none}
+#street .hud{position:absolute;top:96px;left:var(--pad);z-index:2;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;
+  color:var(--dim2);text-transform:uppercase;display:grid;gap:7px;pointer-events:none}
+#street .hud b{color:#fff;font-weight:500}
+#street .hud span{display:flex;gap:10px;align-items:center}
+#street .hud span::before{content:"";width:18px;height:1px;background:var(--dim3)}
+@media(max-width:820px){
+  #street .hud{top:78px;font-size:9.5px;gap:5px;letter-spacing:.16em}
+  #street .hud span:nth-child(n+4){display:none}       /* 竖屏只留模型名与方块数 */
+  #street .txt{padding-bottom:18px}
+  #street .lede{font-size:14px}
+}
+@media(max-width:760px){#street .hint{display:none}}
+.stage-btns{position:absolute;bottom:clamp(44px,7vh,84px);right:var(--pad);z-index:3;display:flex;gap:8px}
+.stage-btns button{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  border:1px solid var(--line2);border-radius:999px;padding:9px 15px;color:var(--dim);background:rgba(0,0,0,.5);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .35s,color .35s,border-color .35s}
+.stage-btns button:hover,.stage-btns button.on{background:#fff;color:#000;border-color:#fff}
+@media(max-width:820px){
+  .stage-btns{position:relative;bottom:auto;right:auto;z-index:3;
+    padding:0 var(--pad) clamp(26px,4vh,40px);flex-wrap:wrap;gap:7px}
+}
+
+/* ============================================================ 4. 导航 */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;
+  display:flex;align-items:center;gap:6px;padding:7px 8px 7px 14px;border-radius:999px;
+  max-width:calc(100vw - 24px)}
+.nav .logo{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.14em;padding-right:10px}
+.nav .logo img{width:22px;height:22px;border-radius:6px}
+.nav a.lk{font-size:13px;color:var(--dim);padding:7px 11px;border-radius:999px;transition:color .3s,background .3s;white-space:nowrap}
+.nav a.lk:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav .cta{font-size:13px;font-weight:500;background:#fff;color:#000;padding:8px 16px;border-radius:999px;white-space:nowrap;transition:transform .4s var(--ease)}
+.nav .cta:hover{transform:scale(1.05)}
+.nav .burger{display:none;width:34px;height:34px;border-radius:999px;align-items:center;justify-content:center}
+.nav .burger svg{width:16px;height:16px}
+@media(max-width:980px){
+  .nav a.lk{display:none}
+  .nav .burger{display:flex}
+  .nav{padding:6px 6px 6px 12px}
+}
+#menu{position:fixed;inset:0;z-index:49;background:rgba(0,0,0,.86);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad);opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+#menu.on{opacity:1;visibility:visible}
+#menu a{font-family:var(--disp);font-weight:700;font-size:clamp(30px,8vw,64px);letter-spacing:-.02em;padding:6px 0;color:var(--dim);transition:color .3s,transform .5s var(--ease)}
+#menu a:hover{color:#fff;transform:translateX(14px)}
+
+/* ============================================================ 5. 通用排版 */
+.wrap{position:relative;z-index:3;padding:0 var(--pad);max-width:1440px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim2);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--dim2)}
+h2{font-family:var(--disp);font-weight:900;letter-spacing:-.035em;line-height:.98;
+  font-size:clamp(34px,6.4vw,104px)}
+h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55)}
+h3{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;font-size:clamp(20px,2.4vw,32px);line-height:1.15}
+.lede{font-size:clamp(15px,1.35vw,19px);color:var(--dim);max-width:56ch;line-height:1.75}
+.sec{padding:clamp(90px,15vh,190px) 0;position:relative;z-index:3;
+  min-height:100svh;display:flex;align-items:center;scroll-snap-align:start;scroll-snap-stop:always}
+.sec>.wrap{width:100%}
+#vault,#stack{scroll-snap-stop:normal}
+.chap{font-family:var(--disp);font-weight:900;font-size:clamp(90px,17vw,260px);line-height:.8;letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);user-select:none}
+.reveal{opacity:0;translate:0 38px;transition:opacity 1s var(--ease),translate 1.1s var(--ease)}
+.reveal.in{opacity:1;translate:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* ---- 翻页：标题逐行从遮罩里升起 ---- */
+.ln{display:block;overflow:hidden;padding:.08em 0 .16em;margin:-.08em 0 -.16em}
+.ln>.in{display:block;transform:translateY(118%);transition:transform 1.2s var(--ease);will-change:transform}
+h2.on .ln>.in{transform:none}
+h2.on .ln:nth-child(2)>.in{transition-delay:.1s}
+h2.on .ln:nth-child(3)>.in{transition-delay:.2s}
+
+/* ---- 翻页：进页时一道白光扫过 ---- */
+.sec::after,.bleed::after,#dl::after,#nums::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:6;opacity:0;
+  background:linear-gradient(100deg,transparent 38%,rgba(255,255,255,.10) 49%,rgba(255,255,255,.2) 50%,rgba(255,255,255,.10) 51%,transparent 62%);
+  transform:translateX(-110%);
+}
+.flash::after{animation:flash 1.25s var(--ease)}
+@keyframes flash{0%{transform:translateX(-110%);opacity:1}100%{transform:translateX(110%);opacity:0}}
+
+/* ---- 滚动进度光条 ---- */
+#prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;pointer-events:none}
+#prog i{display:block;height:100%;background:#fff;box-shadow:0 0 18px 1px rgba(255,255,255,.9);transform-origin:left;transform:scaleX(0);will-change:transform}
+
+/* ---- 章节导航点 ---- */
+#dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column;gap:13px}
+#dots button{position:relative;width:24px;height:24px;display:grid;place-items:center}
+#dots button::before{content:"";width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,.3);
+  transition:width .5s var(--ease),height .5s var(--ease),background .4s,box-shadow .4s}
+#dots button.on::before{width:7px;height:22px;background:#fff;box-shadow:0 0 14px rgba(255,255,255,.85)}
+#dots button span{position:absolute;right:32px;white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--dim2);opacity:0;transform:translateX(10px);transition:opacity .35s,transform .45s var(--ease);pointer-events:none}
+#dots button:hover span{opacity:1;transform:none}
+@media(max-width:900px){#dots{display:none}}
+
+/* ---- 跟随指针的白光 ---- */
+#cur{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:4;
+  background:radial-gradient(circle,rgba(255,255,255,.10) 0%,rgba(255,255,255,.035) 36%,transparent 66%);
+  mix-blend-mode:screen;will-change:transform;opacity:0;transition:opacity .7s}
+#cur.on{opacity:1}
+#cur i{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.55);transition:transform .4s var(--ease),opacity .4s,border-color .4s}
+#cur.hot i{transform:scale(2.1);opacity:.2;border-color:#fff}
+@media(pointer:coarse){#cur{display:none}}
+
+/* ---- 滚动带动的字带 ---- */
+.marq{margin-top:clamp(44px,9vh,96px);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:clamp(16px,2.4vh,26px) 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq-in{display:flex;gap:44px;white-space:nowrap;will-change:transform;
+  font-family:var(--disp);font-weight:900;font-size:clamp(22px,3.6vw,56px);letter-spacing:-.03em;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.3)}
+.marq-in b{font-weight:900;color:#fff;-webkit-text-stroke:0}
+.marq-in i{font-style:normal;color:rgba(255,255,255,.25)}
+
+/* ---- 工具卡入场 ---- */
+.tool{opacity:0;translate:0 26px;transition:opacity .7s var(--ease),translate .8s var(--ease),transform .4s var(--ease),border-color .45s var(--ease),background .45s}
+.tools.in .tool{opacity:1;translate:none}
+
+/* ---- 3D 倾斜：transform 现在空出来了 ---- */
+.tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);will-change:transform}
+.tool:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)}
+hr.hair{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--line2) 20%,var(--line2) 80%,transparent);margin:0}
+
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:500;font-size:15px;
+  transition:transform .5s var(--ease),background .4s,border-color .4s,color .4s;will-change:transform}
+.btn svg{width:15px;height:15px}
+.btn.pri{background:#fff;color:#000}
+.btn.pri:hover{transform:translateY(-2px) scale(1.03);background:#f2f2f2}
+.btn.gho{border:1px solid var(--line2);color:var(--fg);background:rgba(255,255,255,.03)}
+.btn.gho:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+
+/* ============================================================ 6. HERO */
+#hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:120px 0 44px;overflow:hidden;z-index:3;scroll-snap-align:start;scroll-snap-stop:always}
+#hero h1{will-change:transform,opacity}
+#vox{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#hero .veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 100%,transparent 0%,rgba(0,0,0,.55) 55%,#000 100%),
+             linear-gradient(180deg,#000 0%,transparent 26%)}
+#hero .inner{position:relative;z-index:2;padding:0 var(--pad);max-width:1440px;margin:0 auto;width:100%}
+#hero h1{
+  font-family:var(--disp);font-weight:900;letter-spacing:-.045em;line-height:.92;
+  font-size:clamp(42px,10.2vw,168px);margin:26px 0 30px;
+  /* 白光所照之处，方见文字 */
+  background:radial-gradient(560px circle at var(--mx,50%) var(--my,42%),#fff 0%,rgba(255,255,255,.9) 22%,rgba(255,255,255,.4) 55%,rgba(255,255,255,.16) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 90px rgba(255,255,255,.10);
+}
+#hero h1 span{display:block}
+#hero h1 .thin{font-weight:300;letter-spacing:-.03em}
+#hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+#hero .meta b{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.2em;color:var(--dim);
+  border:1px solid var(--line);border-radius:999px;padding:6px 13px;text-transform:uppercase}
+#hero .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+#hero .hint{position:absolute;right:var(--pad);bottom:44px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--dim3);
+  writing-mode:vertical-rl;text-transform:uppercase}
+@media(max-width:760px){#hero .hint{display:none}}
+
+/* ============================================================ 7. 数字带 */
+#nums{border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;z-index:3;background:rgba(0,0,0,.4);
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
+#nums .grid{display:grid;grid-template-columns:repeat(6,1fr)}
+#nums .cell{padding:44px 22px;border-right:1px solid var(--line);position:relative;overflow:hidden}
+#nums .cell:last-child{border-right:0}
+#nums .v{font-family:var(--disp);font-weight:900;font-size:clamp(34px,4.4vw,66px);letter-spacing:-.04em;line-height:1;
+  background:linear-gradient(180deg,#fff,rgba(255,255,255,.42));-webkit-background-clip:text;background-clip:text;color:transparent}
+#nums .v small{font-size:.42em;font-weight:500;letter-spacing:0;margin-left:.12em}
+#nums .k{font-size:12.5px;color:var(--dim2);margin-top:12px;letter-spacing:.04em}
+#nums .cell::before{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
+#nums .cell:hover::before{transform:scaleX(1)}
+@media(max-width:1100px){#nums .grid{grid-template-columns:repeat(3,1fr)}#nums .cell:nth-child(3){border-right:0}#nums .cell:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:560px){#nums .grid{grid-template-columns:repeat(2,1fr)}#nums .cell{border-right:1px solid var(--line)!important;border-top:1px solid var(--line)}
+  #nums .cell:nth-child(2n){border-right:0!important}#nums .cell:nth-child(-n+2){border-top:0}}
+
+/* ============================================================ 8. 章节：光影 */
+.chapter{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,90px);align-items:center}
+.chapter.flip{grid-template-columns:.95fr 1.05fr}
+@media(max-width:980px){.chapter,.chapter.flip{grid-template-columns:1fr}}
+.shot{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 60px 140px -50px rgba(255,255,255,.22),0 0 0 1px rgba(255,255,255,.04)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),filter 1.2s;will-change:translate,transform}
+.shot:hover img{transform:scale(1.05)}
+.shot .tag{position:absolute;top:16px;left:16px;font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:999px;padding:7px 13px;color:var(--dim)}
+.shot .cap{position:absolute;left:16px;right:16px;bottom:16px;padding:16px 18px;border-radius:18px}
+.shot .cap b{display:block;font-family:var(--disp);font-weight:700;font-size:15px;margin-bottom:4px}
+.shot .cap p{font-size:12.5px;color:var(--dim);line-height:1.55}
+.tall{aspect-ratio:9/19.5;max-height:760px;margin:0 auto}
+.wide{aspect-ratio:16/10}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.02);
+  transition:border-color .3s,color .3s,background .3s}
+.chip:hover{border-color:var(--line2);color:#fff;background:rgba(255,255,255,.07)}
+.chip i{font-style:normal;display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:8px;vertical-align:middle;box-shadow:0 0 10px #fff}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:34px;background:var(--line);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden}
+.facts div{background:#000;padding:18px 18px}
+.facts b{display:block;font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:-.01em}
+.facts span{font-size:12px;color:var(--dim2)}
+
+/* 满屏图 */
+.bleed{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;z-index:3;scroll-snap-align:start;scroll-snap-stop:always}
+.bleed img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;object-position:50% 22%;filter:saturate(.9) contrast(1.08);will-change:transform}
+.bleed .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 30%,rgba(0,0,0,.72) 62%,#000 100%)}
+.bleed .txt{position:relative;z-index:2;padding:0 var(--pad) clamp(56px,9vh,110px);max-width:1440px;margin:0 auto;width:100%}
+.bleed h2{text-shadow:0 10px 60px rgba(0,0,0,.8)}
+
+/* ============================================================ 9. 曲线编辑器（剪辑） */
+.curves{padding:24px;border-radius:var(--r);position:relative;overflow:hidden}
+.curves .hd{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--dim2);text-transform:uppercase;margin-bottom:14px}
+.curves svg{width:100%;height:auto;display:block}
+.curves .tl{margin-top:20px;display:grid;gap:9px}
+.curves .trk{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:12px;font-family:var(--mono);font-size:10.5px;color:var(--dim2)}
+.curves .trk .bar{height:22px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid var(--line);position:relative;overflow:hidden}
+.curves .trk .bar i{position:absolute;top:3px;bottom:3px;border-radius:4px;background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,.34))}
+.curves .trk .bar i.k::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;margin-top:-4px;background:#fff;transform:rotate(45deg);box-shadow:0 0 12px #fff}
+.curves .play{position:absolute;top:0;bottom:0;left:0;width:1px;background:#fff;box-shadow:0 0 14px 1px rgba(255,255,255,.8);animation:playhead 5.4s linear infinite;pointer-events:none}
+@keyframes playhead{0%{left:76px}100%{left:calc(100% - 12px)}}
+.bez{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dot{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{r:4;opacity:1}50%{r:7;opacity:.55}}
+
+/* ============================================================ 10. 终端 */
+.term{border-radius:var(--r);overflow:hidden;font-family:var(--mono);font-size:12.5px;line-height:1.9}
+.term .bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.term .bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}
+.term .bar span{margin-left:auto;font-size:10px;letter-spacing:.22em;color:var(--dim3);text-transform:uppercase}
+.term pre{padding:20px 20px 24px;white-space:pre-wrap;word-break:break-all;color:var(--dim);min-height:230px}
+.term .c{color:#fff}.term .d{color:var(--dim3)}.term .g{color:var(--free)}.term .a{color:var(--limit)}.term .b{color:var(--paid)}
+.caret{display:inline-block;width:7px;height:15px;background:#fff;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ============================================================ 11. 安全守护 */
+.guard{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,70px);align-items:center}
+@media(max-width:980px){.guard{grid-template-columns:1fr}}
+.pad{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;display:grid;place-items:center;cursor:pointer;user-select:none;touch-action:none}
+.pad .scr{width:66%;aspect-ratio:9/16;border-radius:26px;border:1px solid var(--line2);background:#050505;position:relative;overflow:hidden;
+  box-shadow:0 0 0 8px rgba(255,255,255,.03)}
+.pad .scr .rows{position:absolute;inset:14px;display:grid;gap:9px;align-content:start}
+.pad .scr .rows i{display:block;height:13px;border-radius:5px;background:rgba(255,255,255,.08);transform-origin:left;animation:ghost 2.6s ease-in-out infinite}
+.pad .scr .rows i:nth-child(2){animation-delay:.2s}.pad .scr .rows i:nth-child(3){animation-delay:.4s}
+.pad .scr .rows i:nth-child(4){animation-delay:.6s}.pad .scr .rows i:nth-child(5){animation-delay:.8s}
+@keyframes ghost{0%,100%{transform:scaleX(.35);opacity:.4}45%{transform:scaleX(1);opacity:1}55%{transform:scaleX(.62)}}
+.pad .ghostdot{position:absolute;width:34px;height:34px;border-radius:50%;border:1px dashed rgba(255,255,255,.55);left:50%;top:40%;
+  transform:translate(-50%,-50%);animation:wander 5.2s ease-in-out infinite}
+@keyframes wander{0%{left:30%;top:30%}25%{left:70%;top:38%}50%{left:62%;top:66%}75%{left:34%;top:60%}100%{left:30%;top:30%}}
+.pad .lock{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:0;transition:opacity .45s var(--ease)}
+.pad.locked .lock{opacity:1}
+.pad .lock div{text-align:center}
+.pad .lock b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(18px,2.4vw,26px);letter-spacing:.06em}
+.pad .lock span{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:var(--dim2);text-transform:uppercase}
+.pad .ring{position:absolute;width:120px;height:120px;border-radius:50%;border:1px solid rgba(255,255,255,.3);opacity:0;pointer-events:none}
+.pad.press .ring{animation:ring .8s var(--ease)}
+@keyframes ring{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(2.4)}}
+.pad .state{position:absolute;top:16px;left:16px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  border:1px solid var(--line2);border-radius:999px;padding:6px 12px;color:var(--dim);background:rgba(0,0,0,.5)}
+.pad.locked .state{color:#000;background:#fff;border-color:#fff}
+.verdict{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;margin-top:30px}
+.verdict div{background:#000;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.verdict b{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.14em;color:var(--dim3);padding-top:3px;flex:none;width:74px}
+.verdict p{font-size:13.5px;color:var(--dim);line-height:1.6}
+.verdict p strong{color:#fff;font-weight:500}
+
+/* ============================================================ 12. 工具箱全表 */
+#vault .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px}
+.tabs{display:flex;gap:6px;padding:6px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);flex-wrap:wrap}
+.tabs button{font-size:13px;padding:8px 16px;border-radius:999px;color:var(--dim);transition:background .35s,color .35s}
+.tabs button.on{background:#fff;color:#000}
+.tabs button span{font-family:var(--mono);font-size:10.5px;opacity:.6;margin-left:6px}
+.search{position:relative;flex:1;min-width:240px;max-width:380px}
+.search input{width:100%;padding:13px 18px 13px 42px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  color:#fff;font:inherit;font-size:14px;outline:none;transition:border-color .3s,background .3s}
+.search input::placeholder{color:var(--dim3)}
+.search input:focus{border-color:var(--line2);background:rgba(255,255,255,.06)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--dim2)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px}
+.tool{padding:20px 20px 18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.022);
+  transition:opacity .7s var(--ease),translate .8s var(--ease),transform .4s var(--ease),border-color .45s var(--ease),background .45s;position:relative;overflow:hidden;cursor:default}
+.tool::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.13),transparent 70%);opacity:0;transition:opacity .4s}
+.tool:hover{border-color:var(--line2);background:rgba(255,255,255,.055);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)}
+.tool:hover::before{opacity:1}
+.tool .n{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.tool .n b{font-family:var(--disp);font-weight:700;font-size:15.5px;letter-spacing:-.01em;line-height:1.3}
+.tool .n u{text-decoration:none;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;margin-left:auto;flex:none;
+  border:1px solid currentColor;border-radius:999px;padding:2px 8px;opacity:.9}
+.tool p{font-size:12.8px;color:var(--dim2);line-height:1.62;position:relative}
+.tool.t-free u{color:var(--free)}.tool.t-paid u{color:var(--paid)}.tool.t-limit u{color:var(--limit)}
+.tool.hide{display:none}
+.tools .empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--dim3);font-family:var(--mono);font-size:12px;letter-spacing:.2em}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:12px;color:var(--dim2)}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle}
+
+/* ============================================================ 13. 云控 */
+.cloud{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,5vw,80px);align-items:center}
+@media(max-width:980px){.cloud{grid-template-columns:1fr}}
+.rules{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;margin-top:28px}
+.rules div{background:#000;padding:15px 18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.rules b{font-size:13.5px;font-weight:500}
+.rules span{font-family:var(--mono);font-size:11px;color:var(--dim2);letter-spacing:.06em;text-align:right}
+
+/* ============================================================ 14. 技术底座 */
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:44px}
+@media(max-width:980px){.stack{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.stack{grid-template-columns:1fr}}
+.stack .card{padding:26px 24px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.022);
+  transition:border-color .4s,background .4s,transform .5s var(--ease)}
+.stack .card:hover{border-color:var(--line2);background:rgba(255,255,255,.05)}
+.credits .c,.curves,.shot{transition:transform .5s var(--ease),border-color .45s,background .45s}
+.stack .card:hover,.credits .c:hover,.curves:hover,.shot:hover{
+  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)}
+.stack .card .ic{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:18px}
+.stack .card .ic svg{width:16px;height:16px}
+.stack .card b{display:block;font-family:var(--disp);font-weight:700;font-size:16px;margin-bottom:7px}
+.stack .card p{font-size:13px;color:var(--dim2);line-height:1.65}
+
+/* 对比（存档 → 模型） */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
+@media(max-width:760px){.ba{grid-template-columns:1fr}}
+.ba figure{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.ba img{width:100%;aspect-ratio:16/8.2;object-fit:cover}
+.ba figcaption{position:absolute;left:14px;bottom:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;color:var(--dim)}
+
+/* ============================================================ 15. 下载 */
+#dl{position:relative;z-index:3;padding:clamp(100px,18vh,220px) 0 clamp(70px,10vh,120px);overflow:hidden;
+  min-height:100svh;display:flex;align-items:center;scroll-snap-align:start;scroll-snap-stop:always}
+#dl>.wrap{width:100%}
+#dl .big{font-family:var(--disp);font-weight:900;letter-spacing:-.05em;line-height:.88;font-size:clamp(46px,13vw,220px);
+  background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.25));-webkit-background-clip:text;background-clip:text;color:transparent}
+#dl .meta{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 34px}
+#dl .meta b{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.18em;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-transform:uppercase}
+.credits{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:56px}
+@media(max-width:760px){.credits{grid-template-columns:1fr}}
+.credits .c{padding:22px 24px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.022)}
+.credits .c b{font-family:var(--disp);font-weight:700;font-size:15px}
+.credits .c em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--dim3);text-transform:uppercase;margin-left:10px}
+.credits .c p{font-size:12.8px;color:var(--dim2);margin-top:8px;line-height:1.65}
+
+/* ============================================================ 16. 页脚 */
+footer{position:relative;z-index:3;border-top:1px solid var(--line);padding:44px 0 56px;color:var(--dim3);font-size:12px;scroll-snap-align:end}
+footer .r{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
+footer a{color:var(--dim2);transition:color .3s}
+footer a:hover{color:#fff}
+footer .dis{max-width:74ch;line-height:1.75;margin-top:20px;color:var(--dim3)}
+
+/* ============================================================ 18. 打磨：光尘 · 章节 HUD · 扫光 · 边框流光 · 页脚字标 */
+#motes{position:fixed;inset:0;pointer-events:none;z-index:1}
+#chap{position:fixed;left:var(--pad);bottom:24px;z-index:45;display:flex;align-items:center;gap:11px;pointer-events:none;
+  font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim2)}
+#chap b{font-family:var(--disp);font-weight:700;font-size:11px;color:#fff;letter-spacing:.08em}
+#chap i{width:26px;height:1px;background:var(--dim3)}
+#chap span{display:inline-block;animation:chapin .7s var(--ease)}
+@keyframes chapin{from{opacity:0;translate:0 9px}}
+@media(max-width:900px){#chap{display:none}}
+
+/* 按钮扫光 */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-130%);
+  background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.5) 50%,transparent 66%);transition:transform .95s var(--ease)}
+.btn.pri::after{background:linear-gradient(105deg,transparent 34%,rgba(0,0,0,.13) 50%,transparent 66%)}
+.btn:hover::after{transform:translateX(130%)}
+
+/* 卡片边框流光：一道白光绕着边走 */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.tool::after,.stack .card::after,.credits .c::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--ang) at var(--mx,50%) var(--my,0%),
+    rgba(255,255,255,.85),transparent 20%,transparent 80%,rgba(255,255,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .45s;animation:angspin 3.4s linear infinite}
+.tool:hover::after,.stack .card:hover::after,.credits .c:hover::after{opacity:1}
+@keyframes angspin{to{--ang:360deg}}
+.stack .card,.credits .c{position:relative}
+
+/* 首屏标题逐行浮现 */
+#hero h1 span{display:block;opacity:0;animation:linein 1.3s var(--ease) .85s forwards}
+#hero h1 span:nth-child(2){animation-delay:1s}
+@keyframes linein{to{opacity:1}}
+
+/* 页脚巨型字标 */
+footer .wm{font-family:var(--disp);font-weight:900;font-size:clamp(64px,18vw,280px);line-height:.8;letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.15);margin:0 0 30px;user-select:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 70%);-webkit-background-clip:text;background-clip:text}
+
+/* 磁吸 */
+.mag{transition:transform .45s var(--ease)}
+#sw{position:fixed;right:var(--pad);bottom:22px;z-index:45;font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--dim2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;
+  background:rgba(0,0,0,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:color .3s,border-color .3s}
+#sw:hover{color:#fff;border-color:var(--line2)}
+@media(max-width:900px){#sw{bottom:14px}}
+
+/* ============================================================ 17. 手机端：只收紧，不阉割 */
+@media(max-width:820px){
+  html{scroll-snap-type:y proximity}          /* 竖屏内容高，强制吸附会卡住 */
+  #prog{height:3px}
+  .sec{padding:clamp(72px,11vh,120px) 0}
+  #hero{padding:104px 0 36px}
+  #hero h1{font-size:clamp(46px,12.4vw,92px);margin:20px 0 22px}
+  #hero .meta{gap:7px}
+  #hero .meta b{font-size:10px;padding:5px 10px;letter-spacing:.14em}
+  .btn{padding:14px 22px;font-size:14px}
+  .chap{font-size:clamp(72px,22vw,150px)}
+  .facts{grid-template-columns:1fr}
+  .term pre{font-size:11px;padding:16px 16px 20px;min-height:0}
+  .curves{padding:16px}
+  .curves .trk{grid-template-columns:64px 1fr;gap:9px}
+  .tool{padding:17px 17px 15px}
+  .tools{grid-template-columns:1fr}
+  .search{max-width:none}
+  #vault .top{align-items:stretch}
+  #vault .top>div:last-child{align-items:stretch!important}
+  .tabs{justify-content:space-between}
+  .tabs button{padding:8px 10px;flex:1}
+  #dl .big{font-size:clamp(54px,17vw,120px)}
+  .rules div,.verdict div{padding:14px 15px}
+  .rules span{font-size:10px}
+  .shot .cap{padding:13px 14px}
+  .shot .cap p{font-size:11.5px}
+  .bleed img{object-position:50% 16%}
+}
+@media(max-width:480px){
+  :root{--pad:18px}
+  .nav{top:12px}
+  #nums .cell{padding:30px 14px}
+  #nums .v{font-size:30px}
+  .stack .card{padding:20px 18px}
+  .credits .c{padding:18px 18px}
+  .stage-btns{width:100%}
+  .stage-btns button{flex:1;padding:10px 8px;letter-spacing:.12em}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .sec{min-height:auto;padding:56px 0}
+  #street{min-height:100svh}
+  .chap{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:none}.tool{opacity:1;translate:none}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">跳到主要内容</a>
-<div class="scene" id="scene" aria-hidden="true">
-  <div class="scene-grid"></div>
-  <div class="scene-drift" id="sceneDrift">
-    <span class="scene-word one">WORLD</span><span class="scene-word two">MODEL</span><span class="scene-word three">RENDER</span>
-    <span class="scene-label a">WORLD.MCWORLD / 128,64,-32</span><span class="scene-label b">MODEL.OBJ / TEXTURES EMBEDDED</span><span class="scene-label c">BLEND / FRAMES / MP4</span>
-    <span class="scene-rule one"></span><span class="scene-rule two"></span><span class="scene-rule three"></span>
+
+<!-- 折射滤镜：玻璃真的会把背后的东西折弯 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="lens" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div id="flow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"><i id="progi"></i></div>
+<div id="cur" aria-hidden="true"><i></i></div>
+<canvas id="motes" aria-hidden="true"></canvas>
+<div id="chap" aria-hidden="true"><i></i><b id="chapN">01</b><span id="chapT">首页</span></div>
+<nav id="dots" aria-label="章节导航"></nav>
+
+<!-- 预载 -->
+<div id="pre" aria-hidden="true">
+  <div class="mark">ASHENFLAME FOUNDRY</div>
+  <div class="cube">
+    <div class="fw" style="transform:translateZ(37px)"><i style="--i:0"></i></div>
+    <div class="fw" style="transform:rotateY(180deg) translateZ(37px)"><i style="--i:1"></i></div>
+    <div class="fw" style="transform:rotateY(90deg) translateZ(37px)"><i style="--i:2"></i></div>
+    <div class="fw" style="transform:rotateY(-90deg) translateZ(37px)"><i style="--i:3"></i></div>
+    <div class="fw" style="transform:rotateX(90deg) translateZ(37px)"><i style="--i:4"></i></div>
+    <div class="fw" style="transform:rotateX(-90deg) translateZ(37px)"><i style="--i:5"></i></div>
   </div>
+  <div class="bar"><i id="prebar"></i></div>
+  <div class="num" id="prenum">000</div>
 </div>
-<header class="lg nav-lens" data-liquid-ignore><div class="nav-content">
-  <a class="brand" href="#panel-0"><span class="brand-mark">A</span><span class="brand-name">AFF 工具箱</span></a>
-  <nav class="nav-links" aria-label="横向导航"><button type="button" data-go="1">创作链</button><button type="button" data-go="2">工具</button><button type="button" data-go="3">更新</button><button type="button" data-go="4">下载</button></nav>
-  <a class="nav-download" href="https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.12/AshenFlameFoundry-5.12.apk" rel="noopener">下载 5.12 <span class="arrow">↗</span></a>
-</div></header>
-<main class="deck" id="main">
-  <section class="panel" id="panel-0"><div class="panel-inner cover-grid">
-    <div><div class="cover-overline">ASHENFLAME FOUNDRY / BUILD 522 / ANDROID 8.0+</div><h1 class="cover-title"><span>把 Minecraft</span><span class="outline">创作，</span><span>装进一部手机。</span></h1><p class="cover-subtitle">Java、基岩、网易存档导出 OBJ + MTL；真实地图生成 Minecraft 世界；Blender、Mine-imator 与 OpenCut 完成渲染、动画和成片。应用内目录当前有 184 项。</p><div class="cover-actions"><a class="btn solid" href="https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.12/AshenFlameFoundry-5.12.apk" rel="noopener">下载 AFF 5.12 <span class="arrow">↗</span></a><button class="btn line" type="button" data-go="1">进入创作链 <span class="arrow">→</span></button></div></div>
-    <div class="lg pipeline-card enter" style="--i:2"><div class="pipeline-head"><span>PIPELINE / WORLD-TO-VIDEO</span><span>LOCAL</span></div><div class="pipeline-list"><div class="pipeline-item"><b>01</b><span>world.mcworld</span><em>READ</em></div><div class="pipeline-item"><b>02</b><span>terrain-textures/</span><em>PACKED</em></div><div class="pipeline-item"><b>03</b><span>scene.blend</span><em>RENDER</em></div><div class="pipeline-item"><b>04</b><span>final.mp4</span><em>EXPORT</em></div></div><div class="pipeline-foot"><span>本机 32 / 在线 152 / 云端 29</span><span>NO CLOUD REQUIRED</span></div></div>
-  </div></section>
 
-  <section class="panel" id="panel-1"><div class="panel-inner"><div class="panel-label"><i></i>WORKFLOW / 4 STAGES</div><h2 class="panel-title">四个环节，产物直接接力。</h2><p class="panel-copy">导出结果可以进入渲染，渲染帧可以进入剪辑。工程、贴图与产物留在同一台设备。</p><div class="workflow-grid">
-    <div class="lg workflow-card enter" style="--i:1"><span class="workflow-number">01</span><div><h3>存档导出</h3><p>Java、基岩、网易存档读取后输出带贴图模型。</p></div><span class="workflow-format">WORLD.DAT → OBJ + MTL</span></div>
-    <div class="lg workflow-card enter" style="--i:2"><span class="workflow-number">02</span><div><h3>世界生成</h3><p>arnis 生成真实地图存档，cubiomes 离线查询结构。</p></div><span class="workflow-format">EARTH DATA → MCWORLD</span></div>
-    <div class="lg workflow-card enter" style="--i:3"><span class="workflow-number">03</span><div><h3>离线渲染</h3><p>Blender 处理工程，Mine-imator 制作模型动作。</p></div><span class="workflow-format">.BLEND → PNG / FRAMES</span></div>
-    <div class="lg workflow-card enter" style="--i:4"><span class="workflow-number">04</span><div><h3>剪辑出片</h3><p>OpenCut 多轨时间轴处理文字、动画并导出视频。</p></div><span class="workflow-format">TIMELINE → MP4</span></div>
-  </div></div></section>
+<!-- 导航 -->
+<nav class="nav glass" id="nav">
+  <a class="logo" href="#top"><img src="assets/icon.png" alt="AFF"><span>AFF</span></a>
+  <a class="lk" href="#light">光影</a>
+  <a class="lk" href="#cut">剪辑</a>
+  <a class="lk" href="#render">渲染</a>
+  <a class="lk" href="#guard">安全</a>
+  <a class="lk" href="#ai">AI</a>
+  <a class="lk" href="#vault">工具箱</a>
+  <a class="lk" href="#cloud">云控</a>
+  <a class="lk" href="#stack">底座</a>
+  <button class="burger" id="burger" aria-label="菜单">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 5h12M2 11h12"/></svg>
+  </button>
+  <a class="cta mag" href="#dl">下载</a>
+</nav>
+<a id="sw" href="index3d.html?v=3d">3D 一镜到底</a>
 
-  <section class="panel" id="panel-2"><div class="panel-inner tools-layout"><div><div class="panel-label"><i></i>LOCAL TOOL INDEX</div><h2 class="panel-title">26 个核心本地工具。</h2><p class="panel-copy">页面列出 26 个核心工具；应用内目录当前共 184 项，其中本机 32、在线 152、云端上架 29。</p></div><div class="lg tools-panel enter"><div class="tools-search"><span>SEARCH</span><input id="toolSearch" type="search" placeholder="存档 / 渲染 / 模型 / 剪辑" aria-label="搜索本地工具" autocomplete="off"></div><div class="tools-filters"><button class="active" type="button" data-tag="all">全部</button><button type="button" data-tag="free">免费</button><button type="button" data-tag="limit">激活码</button><button type="button" data-tag="paid">白名单</button></div><div class="tools-list" id="toolList">
-    <div class="tool-row" data-tag="free"><b>01</b><span>存档导出</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>02</b><span>网易存档解密</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>03</b><span>真实世界生成</span><small>免费</small></div><div class="tool-row" data-tag="limit"><b>04</b><span>Mine-imator 动画</span><small>1 码 1 次</small></div><div class="tool-row" data-tag="limit"><b>05</b><span>文件修复</span><small>1 码 1 次</small></div><div class="tool-row" data-tag="free"><b>06</b><span>格式转换</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>07</b><span>Blender 渲染</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>08</b><span>莱茵生命终端</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>09</b><span>云间列车</span><small>免费</small></div><div class="tool-row" data-tag="paid"><b>10</b><span>视频剪辑</span><small>白名单</small></div><div class="tool-row" data-tag="limit"><b>11</b><span>剪辑标识清除</span><small>1 码 1 次</small></div><div class="tool-row" data-tag="free"><b>12</b><span>基岩 → Java</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>13</b><span>3D 预览</span><small>免费</small></div><div class="tool-row" data-tag="limit"><b>14</b><span>图片转模型</span><small>1 码 1 次</small></div><div class="tool-row" data-tag="free"><b>15</b><span>bb 模型转 OBJ</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>16</b><span>粒子编辑器</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>17</b><span>Blockbench</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>18</b><span>AI 动画助手</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>19</b><span>离线种子地图</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>20</b><span>像素地图存档</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>21</b><span>颜色代码</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>22</b><span>GIF 工具</span><small>免费</small></div><div class="tool-row" data-tag="free"><b>23</b><span>风景增强</span><small>免费</small></div><div class="tool-row" data-tag="limit"><b>24</b><span>串词工具箱</span><small>1 码 1 次</small></div><div class="tool-row" data-tag="free"><b>25</b><span>寂零快跑</span><small>免费</small></div><div class="tool-row" data-tag="limit"><b>26</b><span>P3D 工程工具</span><small>1 码 1 次</small></div>
-  </div><div class="tools-status" id="toolsStatus">SHOWING 26 / 26</div></div></div></section>
+<div id="menu">
+  <a href="#light">光影</a><a href="#cut">剪辑</a><a href="#render">渲染</a><a href="#guard">安全</a>
+  <a href="#ai">AI</a><a href="#vault">工具箱</a><a href="#cloud">云控</a><a href="#stack">底座</a><a href="#dl">下载</a>
+</div>
 
-  <section class="panel" id="panel-3"><div class="panel-inner release-layout"><div><div class="panel-label"><i></i>WORLD LOG</div><div class="release-number">5.12</div><div class="release-meta">VERSION CODE 522 / ANDROID 8.0+ / 覆盖安装</div></div><div class="lg release-card enter"><div class="release-item"><span>NEW</span><h3>剪辑标识清除</h3><p>命中元数据盒原地作废，不转码，画面与音频字节不变。</p></div><div class="release-item"><span>FIX</span><h3>白名单页面修复</h3><p>修复整页空白与视频剪辑入口不显示，角标与实际闸门对齐。</p></div><div class="release-item"><span>CONVERT</span><h3>.blend 格式转换</h3><p>新增 .blend → GLB / OBJ / STL，处理过程保持本地完成。</p></div></div></div></section>
+<main id="top">
 
-  <section class="panel" id="panel-4"><div class="panel-inner download-layout"><div><div class="panel-label"><i></i>INSTALL / GPL-3.0</div><h2 class="panel-title">工程与产物留在本机，换设备时再接续。</h2><p class="panel-copy">覆盖安装保留工程、相册产物与登录态。安装包校验值与完整更新记录放在 GitHub Releases。</p><div class="cover-actions"><a class="btn solid" href="https://github.com/151shi23/AshenFlameFoundry/releases/download/v5.12/AshenFlameFoundry-5.12.apk" rel="noopener">下载 Android APK <span class="arrow">↗</span></a><a class="btn line" href="https://github.com/151shi23/AshenFlameFoundry/releases" rel="noopener">查看全部版本 <span class="arrow">→</span></a></div><div class="download-points"><div class="download-point"><b>01</b><span>核心本地工具离线优先。</span></div><div class="download-point"><b>02</b><span>少数重度功能按激活码或白名单开放。</span></div><div class="download-point"><b>03</b><span>源码遵循 GPL-3.0。</span></div></div></div><div class="lg download-card enter"><img src="assets/toolbox-home.jpg" alt="AFF 工具箱安卓实机首页，包含搜索、快捷访问与工具分类" width="800" height="1732" loading="lazy"></div></div></section>
+<!-- ═══════════════════════════════════════════════ HERO -->
+<section id="hero" data-sec data-name="首页">
+  <canvas id="vox" aria-hidden="true"></canvas>
+  <div class="veil"></div>
+  <div class="inner">
+    <div class="eyebrow">AshenFlame Foundry · v5.60 · Android 8.0+</div>
+    <h1 id="h1">
+      <span>把整座世界</span>
+      <span class="thin">熔进一台手机</span>
+    </h1>
+    <div class="meta">
+      <b>46 本机工具</b><b>132 收录站点</b><b>55 渲染通道</b><b>离线优先</b>
+    </div>
+    <div class="row">
+      <a class="btn pri mag" href="#dl">
+        下载 APK
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v9M4 8l4 4 4-4M2 14h12"/></svg>
+      </a>
+      <a class="btn gho mag" href="#light">看它能做什么</a>
+    </div>
+  </div>
+  <div class="hint">Scroll</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ 数字 -->
+<section id="nums" data-sec data-name="数字">
+  <div class="grid">
+    <div class="cell"><div class="v"><span data-count="46">0</span></div><div class="k">本机工具，全部跑在手机上</div></div>
+    <div class="cell"><div class="v"><span data-count="132">0</span></div><div class="k">收录站点，11 个分类</div></div>
+    <div class="cell"><div class="v"><span data-count="55">0</span></div><div class="k">光影渲染通道</div></div>
+    <div class="cell"><div class="v"><span data-count="24">0</span></div><div class="k">原生库随包内置</div></div>
+    <div class="cell"><div class="v">16<small>KB</small></div><div class="k">页对齐，Android 15+ 可加载</div></div>
+    <div class="cell"><div class="v"><span data-count="8">0</span><small>.0+</small></div><div class="k">最低系统，arm64 / v7a / x86_64</div></div>
+  </div>
+  <div class="marq" aria-hidden="true">
+    <div class="marq-in" id="marq">
+      <span>光追渲染</span><i>✦</i><b>46 个本机工具</b><i>✦</i><span>离线剪辑</span><i>✦</i><span>本地 Blender</span><i>✦</i><b>132 个收录站点</b><i>✦</i><span>非真人操控检测</span><i>✦</i><span>AI 动画助手</span><i>✦</i><span>存档 → OBJ</span><i>✦</i><span>液态玻璃</span><i>✦</i>
+      <span>光追渲染</span><i>✦</i><b>46 个本机工具</b><i>✦</i><span>离线剪辑</span><i>✦</i><span>本地 Blender</span><i>✦</i><b>132 个收录站点</b><i>✦</i><span>非真人操控检测</span><i>✦</i><span>AI 动画助手</span><i>✦</i><span>存档 → OBJ</span><i>✦</i><span>液态玻璃</span><i>✦</i>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ 3D 舞台：街头模型 -->
+<section id="street" data-sec data-name="街头">
+  <canvas id="gl" aria-label="街头模型三维预览，可拖拽旋转"></canvas>
+  <div class="vig"></div>
+  <div class="hud">
+    <span>模型 <b>街头.bbmodel</b></span>
+    <span>方块 <b id="hudCubes">146</b></span>
+    <span>分组 <b id="hudGroups">30</b></span>
+    <span>贴图 <b id="hudTex">10</b></span>
+    <span>状态 <b id="hudState">拼装中</b></span>
+  </div>
+  <div class="hint">Drag to rotate</div>
+  <div class="txt">
+    <div class="eyebrow reveal">Made with the built-in Blockbench</div>
+    <h2 class="reveal d1" style="margin:18px 0 20px">146 个方块，<br>拼出<em>一条街</em></h2>
+    <p class="lede reveal d2">
+      这个模型是在 App 内置的 Blockbench 里做的 —— 手机上建模，网页里直接转着看。
+      下面这一屏是实时 WebGL：方块从黑暗里飞进来落位，白光绕着它走，拖一下就能转。
+    </p>
+  </div>
+  <div class="stage-btns" id="stageBtns">
+    <button type="button" data-m="assemble" class="on">拼装</button>
+    <button type="button" data-m="explode">爆炸</button>
+    <button type="button" data-m="wire">线框</button>
+    <button type="button" data-m="spin">自转</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ 01 光影 -->
+<section class="sec" id="light" data-sec data-name="光影">
+  <div class="wrap">
+    <div class="chapter">
+      <div>
+        <div class="chap reveal">01</div>
+        <h2 class="reveal d1" style="margin:18px 0 22px">光，<br>是自己<em>造</em>出来的</h2>
+        <p class="lede reveal d2">
+          基岩版启动器托管一个独立游戏进程，MagicLoader 渲染引擎往里注入 <strong style="color:#fff;font-weight:500">55 个渲染通道</strong> ——
+          光追、反射、体积光、PBR。导入光影包不用改游戏、不用折腾环境，装上就能看见差别。
+        </p>
+        <div class="chips reveal d3">
+          <span class="chip"><i></i>MagicRT · 完整光影</span>
+          <span class="chip"><i></i>VanillaRT · 光追增强</span>
+          <span class="chip"><i></i>MagicVanilla · 原版外观</span>
+          <span class="chip"><i></i>Balanced / Performance / Quality · 保帧率</span>
+        </div>
+        <div class="facts reveal d4">
+          <div><b>独立游戏进程</b><span>启动器与游戏分离渲染注入</span></div>
+          <div><b>光影包仓库</b><span>内置 + 导入，效果等级自动判定</span></div>
+          <div><b>调试菜单</b><span>游戏内可开，渲染开关实时同步</span></div>
+          <div><b>120 fps</b><span>高刷设备实测帧率与耗时</span></div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="shot tall">
+          <img src="assets/ray.png" alt="MagicLoader 渲染引擎下的光追夜景">
+          <span class="tag">MagicLoader · 光追</span>
+          <div class="cap glass">
+            <b>瀑布、山体、木屋 —— 全部实时光追</b>
+            <p>启动器内截图。55 个通道同时工作：体积光打在雾上，水面反射山体，木屋窗口漏出暖光。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ 满屏：启动器 -->
+<section class="bleed" id="hosted" data-sec data-name="启动器">
+  <img src="assets/cabin.png" alt="启动器首页">
+  <div class="sh"></div>
+  <div class="txt">
+    <div class="eyebrow reveal" style="margin-bottom:18px">Hosted Game Process</div>
+    <h2 class="reveal d1">点一下，<br>世界就亮了</h2>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ 02 剪辑 -->
+<section class="sec" id="cut" data-sec data-name="剪辑">
+  <div class="wrap">
+    <div class="chapter flip">
+      <div class="reveal d1">
+        <div class="curves glass">
+          <div class="hd"><span>Value Graph</span><span>AE 式关键帧曲线</span></div>
+          <svg viewBox="0 0 560 250" fill="none" aria-label="关键帧曲线示意">
+            <defs>
+              <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+              <path d="M40 20H540M40 75H540M40 130H540M40 185H540M40 235H540"/>
+              <path d="M40 20V235M165 20V235M290 20V235M415 20V235M540 20V235"/>
+            </g>
+            <path d="M40 215 C 150 215, 190 60, 290 60 S 430 190, 540 40 L540 235 L40 235Z" fill="url(#gl)"/>
+            <path class="bez" d="M40 215 C 150 215, 190 60, 290 60 S 430 190, 540 40" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M40 215H150M190 60H290M430 190H540" stroke="rgba(255,255,255,.3)" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle class="dot" cx="40" cy="215" r="4" fill="#fff"/>
+            <circle class="dot" cx="290" cy="60" r="4" fill="#fff" style="animation-delay:.4s"/>
+            <circle class="dot" cx="540" cy="40" r="4" fill="#fff" style="animation-delay:.8s"/>
+            <g fill="rgba(255,255,255,.4)" font-family="JetBrains Mono,monospace" font-size="9">
+              <text x="46" y="232">0.00</text><text x="296" y="52">1.00</text><text x="492" y="32">1.00</text>
+            </g>
+          </svg>
+          <div class="tl">
+            <div class="trk"><span>文本动画器</span><div class="bar"><i style="left:6%;width:42%"></i></div></div>
+            <div class="trk"><span>图层样式</span><div class="bar"><i class="k" style="left:26%;width:54%"></i></div></div>
+            <div class="trk"><span>光流补帧</span><div class="bar"><i style="left:48%;width:38%"></i></div></div>
+            <div class="trk"><span>调整层</span><div class="bar"><i class="k" style="left:2%;width:96%"></i></div></div>
+          </div>
+          <div class="play"></div>
+        </div>
+      </div>
+      <div>
+        <div class="chap reveal">02</div>
+        <h2 class="reveal d1" style="margin:18px 0 22px">手机上，<br>做出 <em>AE</em> 的活</h2>
+        <p class="lede reveal d2">
+          OpenCut 离线剪辑器整包内置，不联网也能剪。多轨时间轴之上叠了一整套 AE 的图层体系 ——
+          父级与空对象、调整层、空间关键帧与运动路径、逐字文本动画器、图层样式、光流补帧与重映射。
+        </p>
+        <div class="chips reveal d3">
+          <span class="chip"><i></i>多轨时间轴</span>
+          <span class="chip"><i></i>关键帧值曲线</span>
+          <span class="chip"><i></i>运动路径</span>
+          <span class="chip"><i></i>逐字动画</span>
+          <span class="chip"><i></i>图层样式</span>
+          <span class="chip"><i></i>光流补帧</span>
+          <span class="chip"><i></i>导出 MP4 进相册</span>
+        </div>
+        <div class="facts reveal d4">
+          <div><b>三段式导出</b><span>渲染 → 封装 → 落相册</span></div>
+          <div><b>FFmpeg 兜底解码</b><span>预览播不了的格式也能导</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ 03 渲染 -->
+<section class="sec" id="render" data-sec data-name="渲染">
+  <div class="wrap">
+    <div class="chapter">
+      <div>
+        <div class="chap reveal">03</div>
+        <h2 class="reveal d1" style="margin:18px 0 22px">Blender，<br>在手机里<em>真的</em>跑起来</h2>
+        <p class="lede reveal d2">
+          不是远程桌面，不是云渲染。官方 Linux 版 Blender 装进手机本地，Shizuku 提权绕开应用私有目录的 noexec 限制，
+          用本机算力把 <code style="font-family:var(--mono);color:#fff">.blend</code> 渲染成图。
+        </p>
+        <div class="chips reveal d3">
+          <span class="chip"><i></i>运行时下载安装</span>
+          <span class="chip"><i></i>Shizuku 提权</span>
+          <span class="chip"><i></i>GPU 硬件加速开关</span>
+          <span class="chip"><i></i>工程编辑</span>
+          <span class="chip"><i></i>渲染兜底「不能出错」</span>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="term glass">
+          <div class="bar"><i></i><i></i><i></i><span>blender · arm64 · 本机</span></div>
+          <pre id="term1"><span class="d">$</span> <span class="c">准备运行环境</span>
+<span class="d">›</span> 解压官方 Linux 包 → <span class="c">/data/local/tmp/mineways_blender</span>
+<span class="d">›</span> 私有目录 noexec <span class="a">已绕开</span>（Shizuku 提权）
+<span class="d">›</span> glibc 依赖 <span class="g">已满足</span> · 动态链接器就位
+<span class="g">✓</span> <span class="c">Blender 就绪</span>
+
+<span class="d">$</span> <span class="c">渲染 scene.blend</span>
+<span class="d">›</span> 设备 GPU <span class="b">已启用</span> · 采样 128 · 降噪开
+<span class="d">›</span> 帧 1/1 <span class="c">████████████████████</span> 100%
+<span class="g">✓</span> 输出 <span class="c">下载/MinewaysMobile/render_0001.png</span><span class="caret"></span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ 04 安全 -->
+<section class="sec" id="guard" data-sec data-name="安全">
+  <div class="wrap">
+    <div class="guard">
+      <div>
+        <div class="chap reveal">04</div>
+        <h2 class="reveal d1" style="margin:18px 0 22px">没人碰屏幕，<br>界面却<em>自己在动</em>？</h2>
+        <p class="lede reveal d2">
+          安全守护盯的就是这件事。远程操控、自动点击器一露头，立刻 Lockdown ——
+          先只掐它自己的联网，等真人按压才确认处置。判定核心只有一条：<strong style="color:#fff;font-weight:500">非真人操控</strong>。
+        </p>
+        <div class="verdict reveal d3">
+          <div><b>逻辑</b><p>恶意软件不会在你正在操作手机的时候动手。所以「有没有人在碰」比「它在干什么」更可靠。</p></div>
+          <div><b>处置</b><p>先掐它自己的联网，不动你别的连接；<strong>真人按压</strong>才确认，不误伤正常自动化。</p></div>
+          <div><b>边界</b><p>全程本机判定，不上传屏幕内容，不联网。</p></div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="pad glass" id="pad" role="button" tabindex="0" aria-label="按压屏幕以解除锁定">
+          <span class="state" id="padstate">监测中 · 无人按压</span>
+          <div class="scr">
+            <div class="rows"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ghostdot"></div>
+          </div>
+          <div class="ring" id="ring"></div>
+          <div class="lock"><div><b>LOCKDOWN</b><span>真人按压以确认处置</span></div></div>
+        </div>
+        <p style="font-size:12px;color:var(--dim3);margin-top:14px;font-family:var(--mono);letter-spacing:.08em">
+          ↑ 演示：这里把它设成了一直在动。按一下屏幕，看它怎么处置。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ 05 AI -->
+<section class="sec" id="ai" data-sec data-name="AI">
+  <div class="wrap">
+    <div class="chapter flip">
+      <div class="reveal d1">
+        <div class="shot tall" style="max-height:660px">
+          <img src="assets/home.png" alt="AFF 工具箱首页" style="object-position:50% 0">
+          <span class="tag">AI 动画助手</span>
+          <div class="cap glass">
+            <b>说一句要什么，出动画、粒子、Molang</b>
+            <p>AI 不只是聊天：它能直接调用本软件里的工具把事做完，生成图片，聊天上下文落盘不丢。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="chap reveal">05</div>
+        <h2 class="reveal d1" style="margin:18px 0 22px">说一句，<br>它就<em>动手</em></h2>
+        <p class="lede reveal d2">
+          AI 动画助手不是个陪聊窗口。它接的是本软件的能力 —— 你描述效果，它产出动画、粒子、Molang 表达式；
+          需要动手的活，它调工具去干，不开界面也能把事做完。
+        </p>
+        <div class="chips reveal d3">
+          <span class="chip"><i></i>动画 / 粒子 / Molang</span>
+          <span class="chip"><i></i>调用本软件工具</span>
+          <span class="chip"><i></i>生成图片</span>
+          <span class="chip"><i></i>上下文持久化</span>
+          <span class="chip"><i></i>白名单与机型门禁</span>
+        </div>
+        <div class="facts reveal d4">
+          <div><b>工具事件双通道</b><span>markdown 与工具调用并行回推</span></div>
+          <div><b>环境分流</b><span>白名单可单独走开发环境</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ 工具箱全表 -->
+<section class="sec" id="vault" data-sec data-name="工具箱">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="eyebrow reveal">Toolbox · 全部入口</div>
+        <h2 class="reveal d1" style="margin-top:18px">46 个工具，<br><em>一页</em>看完</h2>
+      </div>
+      <div class="reveal d2" style="display:flex;flex-direction:column;gap:14px;align-items:flex-end">
+        <div class="tabs" id="tabs">
+          <button class="on" data-t="all">全部<span>46</span></button>
+          <button data-t="free">免费<span>39</span></button>
+          <button data-t="paid">白名单<span>1</span></button>
+          <button data-t="limit">激活码<span>6</span></button>
+        </div>
+        <div class="search">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6L14 14"/></svg>
+          <input id="q" type="search" placeholder="搜功能：光影 / 剪辑 / 存档 / 皮肤 / 音乐…" autocomplete="off">
+        </div>
+      </div>
+    </div>
+    <div class="tools" id="tools"></div>
+    <div class="legend">
+      <span><i style="background:var(--free)"></i>免费 · 出厂不设门槛</span>
+      <span><i style="background:var(--paid)"></i>白名单功能 · 登录白名单账号开放</span>
+      <span><i style="background:var(--limit)"></i>激活码 · 每次用掉 1 个</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ 云控 -->
+<section class="sec" id="cloud" data-sec data-name="云控">
+  <div class="wrap">
+    <div class="cloud">
+      <div>
+        <div class="eyebrow reveal">Cloud Control</div>
+        <h2 class="reveal d1" style="margin:18px 0 22px">改一行配置，<br>App 就<em>变了</em></h2>
+        <p class="lede reveal d2">
+          功能上下架、档位、文案、图标、主题、背景图、首页视频、公告、机型白名单 —— 全部由云端配置驱动。
+          改完立刻生效，<strong style="color:#fff;font-weight:500">不用重新发版</strong>。
+        </p>
+        <div class="rules reveal d3">
+          <div><b>三级兜底取配置</b><span>GitHub API → policy.json → 镜像</span></div>
+          <div><b>按条件下发</b><span>机型 / 系统版本 / 灰度比例 / 时间窗</span></div>
+          <div><b>离线与缓存</b><span>拿不到就沿用上次策略，全新安装不锁门</span></div>
+          <div><b>启动闸门</b><span>强更 / 提示 / 放行，一行一条规则</span></div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="term glass">
+          <div class="bar"><i></i><i></i><i></i><span>cloud config · 3.9.x</span></div>
+          <pre id="term2"><span class="d"># 一行一条，写在行首才生效</span>
+
+<span class="c">FLAG</span> key=ui_accent to=<span class="b">#FFFFFF</span>
+<span class="c">FLAG</span> key=ui_refract to=16
+<span class="c">FLAG</span> key=ui_glass to=0 <span class="a">if</span>="sdk_int &lt; 33"
+<span class="c">FLAG</span> key=ui_tier to=balanced <span class="a">if</span>="brand 开头是 Xiaomi"
+
+<span class="c">FEATURE</span> key=opencut tier=<span class="b">paid</span>
+<span class="c">FEATURE</span> key=blender tier=<span class="g">free</span>
+
+<span class="c">强更</span> 全部 / <span class="c">最低</span> 5.60 / <span class="c">忽略</span> 全部
+<span class="c">灰度</span> 10% / <span class="c">窗口</span> 2026-12-01~2026-12-31
+<span class="c">标题</span>: 新年版本已上线<span class="caret"></span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ 技术底座 -->
+<section class="sec" id="stack" data-sec data-name="底座">
+  <div class="wrap">
+    <div class="eyebrow reveal">Foundation</div>
+    <h2 class="reveal d1" style="margin-top:18px">黑是底色，<br>白是<em>唯一</em>的光</h2>
+    <p class="lede reveal d2" style="margin-top:22px">
+      界面的设计源只有一份：纯黑打底，白色流光是唯一光源，玻璃全透明只负责折射。
+      云控能换掉流光色、圆角、模糊半径、折射强度甚至整块玻璃层 —— 效果一律下发，不写死进包。
+    </p>
+    <div class="stack">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="12" height="12" rx="3"/><path d="M2 6h12M6 2v12"/></svg></div><b>液态玻璃</b><p>背景软渲染成位图再采样折射，导航栏与面板共用一套参数；低端机可一键关掉玻璃层。</p></div>
+      <div class="card reveal d1"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.5v13M1.5 8h13M4 4l8 8M12 4l-8 8"/></svg></div><b>16 KB 页对齐</b><p>原生库按 16 KB 页重链，Android 15+ 的 16 KB 页设备上能正常加载，不会 Exec format error。</p></div>
+      <div class="card reveal d2"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 4l6-2.5L14 4v8l-6 2.5L2 12z"/><path d="M2 4l6 2.5L14 4M8 6.5v6"/></svg></div><b>离线优先</b><p>建模、剪辑、渲染、转换、修图、解密都在本机算。联网只用来取配置和下资源包。</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8.5l3 3 7-7"/></svg></div><b>不采集数据</b><p>启动闸门只判断「要不要更新」和「展示什么文案」，网络请求只有配置接口与静态文件。</p></div>
+      <div class="card reveal d1"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.5l5.5 3v7L8 14.5 2.5 11.5v-7z"/><circle cx="8" cy="8" r="2"/></svg></div><b>开源 · GPL-3.0</b><p>仓库同时含 Chunker 世界转换与网易存档解密适配等 GPL 组件，再分发请同样以 GPL-3.0 开源。</p></div>
+      <div class="card reveal d2"><div class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3h12v10H2z"/><path d="M5 6.5h6M5 9.5h4"/></svg></div><b>每一次导出都有报告</b><p>选区实测、核心回执、导出内容、对等性自检 —— 读进来和写出去能逐条对上账。</p></div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:76px">存档 → 模型，全链路对得上</h3>
+    <div class="ba">
+      <figure class="reveal"><img src="assets/p3d-before.jpg" alt="转换前：Minecraft 存档中的建筑"><figcaption>Before · 存档里</figcaption></figure>
+      <figure class="reveal d1"><img src="assets/p3d-after.jpg" alt="转换后：在 Prisma3D 中打开导出的 OBJ"><figcaption>After · Prisma3D 里打开</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ 下载 -->
+<section id="dl" data-sec data-name="下载">
+  <div class="wrap">
+    <div class="eyebrow reveal">Get it</div>
+    <div class="big reveal d1" style="margin-top:20px">下载<br>AFF</div>
+    <div class="meta reveal d2">
+      <b>v5.60 · build 570</b><b>Android 8.0+</b><b>arm64-v8a / armeabi-v7a / x86_64</b><b>GPL-3.0</b>
+    </div>
+    <div class="row reveal d3" style="display:flex;flex-wrap:wrap;gap:14px">
+      <a class="btn pri mag" href="https://github.com/151shi23/AshenFlameFoundry/releases" target="_blank" rel="noopener">
+        前往 Releases 下载
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4h6v6"/></svg>
+      </a>
+      <a class="btn gho mag" href="https://github.com/151shi23/AshenFlameFoundry" target="_blank" rel="noopener">看源码</a>
+      <a class="btn gho mag" href="https://qm.qq.com/q/6mxOaslq7e" target="_blank" rel="noopener">进 QQ 群</a>
+    </div>
+
+    <div class="credits">
+      <div class="c reveal"><b>天雨</b><em>特别鸣谢</em><p>感谢一路同行的支持与信任。</p></div>
+      <div class="c reveal d1"><b>蚩尤</b><em>测试</em><p>测出并推动修复多个重大缺陷：导出选项点了不生效、3D 预览打不开、导出 0 方块、玻璃等方块漏导、维度不对导致货不对版、选择器三态。每次都带可复现现象与可靠日志。</p></div>
+      <div class="c reveal d2"><b>ZERO 寂零</b><em>策划 / 移植 + 测试</em><p>主导功能取舍与优先级、与桌面版行为对齐、安卓端交互与推进节奏；同时参与测试，提供同样可靠的日志，构成完整复现链路。</p></div>
+    </div>
+  </div>
+</section>
+
 </main>
-<nav class="lg pager" aria-label="面板导航"><div class="pager-content"><button type="button" class="active" data-go="0">01</button><button type="button" data-go="1">02</button><button type="button" data-go="2">03</button><button type="button" data-go="3">04</button><button type="button" data-go="4">05</button></div></nav>
-<div class="hint">DRAG / SCROLL HORIZONTALLY</div>
-<div class="fallback-note" id="fallbackNote">LIQUIDGL CSS FALLBACK ACTIVE</div>
-<script>document.documentElement.classList.add("js")</script>
-<script src="assets/liquidGL.js" defer></script>
-<script defer>
+
+<footer>
+  <div class="wrap">
+    <div class="wm">AFF</div>
+    <div class="r">
+      <div>AFF · AshenFlame Foundry — 灰烬之焰熔炉</div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="https://github.com/151shi23/AshenFlameFoundry" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/151shi23/AshenFlameFoundry/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://qm.qq.com/q/6mxOaslq7e" target="_blank" rel="noopener">QQ 群</a>
+      </div>
+    </div>
+    <p class="dis">
+      本项目不是官方产品，与 Mojang Studios、Microsoft、网易均无隶属或背书关系。Minecraft 相关商标与素材归各自权利人所有。
+      请仅对你合法拥有的存档使用本工具，并遵守对应版本的最终用户许可协议（EULA）。
+      上游开源项目：Mineways（Eric Haines）、Chunker（hivemc）、three.js、Blockbench、Snowstorm、lodepng 等。
+    </p>
+  </div>
+</footer>
+
+<script src="assets/three.min.js"></script>
+<script src="assets/street.js"></script>
+<script>
+/* ============================================================ 工具数据（照抄 MainActivity.LOCAL_TOOLS） */
+const TOOLS=[
+["存档导出","把 Java、基岩、网易存档导成带贴图的 OBJ","free"],
+["资源广场","官方精选地图、人物模型、纹理包与通用资源","free"],
+["开源商店","GitHub 开源安卓应用：热门、搜索、中文介绍，按机型选包下载安装","free"],
+["网易存档解密","找存档、解密、导出，都在这一页","free"],
+["真实世界生成","拉真实地图数据，在手机里生成 Minecraft 存档","free"],
+["Mine-imator 动画","内置动画工作室：建模、摆动作、渲染出片，全离线","limit"],
+["AstrBot 机器人","一键部署 AstrBot（电脑最新版）+ QQ 桥，手机内运行","free"],
+["文件修复","修 P3D 工程包（2.0/3.0）、ZIP、图片、音频、BB 导出格式","limit"],
+["文件保险箱","口令 + 密钥双因子，任意文件 ⇄ 加密容器，密码学全程离线","free"],
+["稀疏文件制作器","填名字和大小，生成声明很大、磁盘实际占用 0 字节的稀疏文件","free"],
+["基岩版启动器","托管 Minecraft 基岩版，加载 MagicLoader 渲染引擎和光影包","free"],
+["日志诊断","把日志包扔进来：自动认出是谁的日志，再出中文诊断报告","free"],
+["安全守护","检测「没人碰屏幕但界面自己在动」，一露头就 Lockdown","free"],
+["格式转换","图片、音频、模型互转；支持 PMX → GLB、.blend、OBJ、STL","free"],
+["YSM 解密","解密 .ysm 模型，还原 Blockbench 工程","free"],
+["Blender 渲染","手机本地跑完整 Blender：装官方 Linux 版，渲染 .blend 工程出图","free"],
+["莱茵生命终端","明日方舟莱茵生命终端 3D 复刻，档案阵列与结构查看全离线","free"],
+["云间列车","落日云海与穿云列车：WebGL 实时动画，可调速度/云量/染色/曝光","free"],
+["视频剪辑","OpenCut 剪辑器（离线）：多轨时间轴、文字描边阴影、出入场动画、导出 MP4","paid"],
+["剪辑标识清除","抹掉剪映 / 快影 / 必剪 写进视频元数据的标识，不转码、画面音频一个字节不动","limit"],
+["基岩 → Java 转换","用 Chunker 把基岩世界转成 Java 版","free"],
+["基岩材质包转 Java","把 .mcpack 离线转成 Java 版：贴图无损、动画拆帧、语言与声音","free"],
+["Java 材质包转基岩","离线转成基岩 .mcpack：改名表反查、动画帧重排成竖条","free"],
+["3D 预览","离线看 OBJ 和 MTL，不用装软件","free"],
+["AR 实景摆放","摄像头把作品摆在桌面上看比例，离线、不依赖 ARCore","free"],
+["图片转模型","像素图转 bbmodel","limit"],
+["角色皮肤工作室","2D 像素笔刷 + 3D 实时预览，能直接在模型上涂色","free"],
+["蓝图中心","导入 Java / 基岩的建筑文件，直接在手机上转着看三维预览","free"],
+["bb 模型转 OBJ","离线跑 Blockbench 内核","free"],
+["粒子编辑器","Snowstorm 离线版，界面已经汉化","free"],
+["Blockbench","方块建模，网页版打包在本地","free"],
+["搞机工具箱","ADB 图形化玩机：设备信息、应用管理、安装推送、显示控制、终端","free"],
+["棱镜玩机","按本机系统自动适配：澎湃OS / OriginOS / ColorOS 专属开关","free"],
+["AI 动画助手","说一句要什么，出动画、粒子、Molang","free"],
+["离线种子地图","查群系、结构、要塞、出生点、史莱姆区块，不用联网","free"],
+["像素地图存档","搜像素地图站的玩家地图，能下的地图包直接存进「下载」","free"],
+["颜色代码","Java 和基岩的颜色、格式代码，点了就复制","free"],
+["音乐播放器","多音源搜索与播放，后台/锁屏不断，悬浮条随意拖","free"],
+["GIF 工具","视频转 GIF、拆帧、合成、旋转、材质动画贴图","free"],
+["动作捕捉","手机相机实时采集 → MC 五骨骼 .animation.json，本地解算","free"],
+["通用资源提取","APK、压缩包、PSD、GLB、BBModel、PMX、OBJ 一键扫描清单","free"],
+["风景增强","一张风景照自动精修：去雾、提亮、提饱和、清晰度，全程离线","free"],
+["PhotoCraft 修图","Rust 引擎的完整修图软件：图层、选区、画笔、调色、曲线、滤镜","free"],
+["串词工具箱","复制自动换谐音字、一键出表情包，可导入 txt 串词 / 谐音表","limit"],
+["寂零快跑","导出等进度时玩的小游戏","free"],
+["P3D 工程工具","Prisma3D 工程包：识别版本、修头、解包、数据报告","limit"]
+];
+const TIER={free:["免费","t-free"],paid:["白名单","t-paid"],limit:["激活码","t-limit"]};
+
+/* ============================================================ 预载 */
 (function(){
-"use strict";
-var deck=document.getElementById("main"),pager=document.getElementById("pager"),fallback=document.getElementById("fallbackNote"),drift=document.getElementById("sceneDrift"),search=document.getElementById("toolSearch"),status=document.getElementById("toolsStatus"),rows=Array.prototype.slice.call(document.querySelectorAll(".tool-row")),filters=Array.prototype.slice.call(document.querySelectorAll(".tools-filters button")),tag="all",reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function panelIndex(){return Math.max(0,Math.min(4,Math.round(deck.scrollLeft/window.innerWidth)))}
-function goTo(index){index=Math.max(0,Math.min(4,index));deck.scrollTo({left:index*window.innerWidth,behavior:reduced?"auto":"smooth"});update()}
-function update(){var index=panelIndex();document.querySelectorAll("[data-go]").forEach(function(button){button.classList.toggle("active",Number(button.dataset.go)===index)});if(!reduced)drift.style.transform="translate3d("+(-deck.scrollLeft*.06)+"px,0,0)"}
-deck.addEventListener("scroll",update,{passive:true});
-window.addEventListener("resize",function(){deck.scrollTo({left:panelIndex()*window.innerWidth,behavior:"auto"});update()},{passive:true});
-deck.addEventListener("wheel",function(e){if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();deck.scrollLeft+=e.deltaY},{passive:false});
-document.addEventListener("keydown",function(e){if(e.target.matches("input"))return;if(e.key==="ArrowRight")goTo(panelIndex()+1);if(e.key==="ArrowLeft")goTo(panelIndex()-1)});
-document.querySelectorAll("[data-go]").forEach(function(button){button.addEventListener("click",function(){goTo(Number(button.dataset.go))})});
-function applyTools(){var q=search.value.trim().toLowerCase(),shown=0;rows.forEach(function(row){var show=(tag==="all"||row.dataset.tag===tag)&&(!q||row.textContent.toLowerCase().indexOf(q)>-1);row.hidden=!show;if(show)shown++});status.textContent="SHOWING "+String(shown).padStart(2,"0")+" / 26"+(shown===0?" — NO MATCH":"")}
-filters.forEach(function(button){button.addEventListener("click",function(){tag=button.dataset.tag;filters.forEach(function(x){x.classList.toggle("active",x===button)});applyTools()})});search.addEventListener("input",applyTools);applyTools();
-if("IntersectionObserver" in window&&!reduced){var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{root:deck,threshold:.2});document.querySelectorAll(".enter").forEach(function(el){io.observe(el)})}else{document.querySelectorAll(".enter").forEach(function(el){el.classList.add("in")})}
-function initLiquidGL(){
-  if(typeof liquidGL!=="function"){fallback.classList.add("show");return}
-  try{
-    var isSmall=window.innerWidth<=700;
-    var lenses=liquidGL({target:".lg",snapshot:"#scene",engine:isSmall?"webgl2":"auto",resolution:isSmall?1:1.35,refraction:.0025,aberration:.0015,bevelDepth:.038,bevelWidth:.135,frost:isSmall?5:4.4,shadow:false,specular:true,reveal:"none",tilt:false,draggable:false,interaction:"none",magnify:1,tint:"rgba(8,9,10,.34)",zIndex:30,on:{init:function(){fallback.classList.remove("show")}}});
-    setTimeout(function(){if(!window.__liquidGLRenderer__)fallback.classList.add("show")},3500);
-    liquidGL.syncWith();
-    liquidGL.registerDynamic("#sceneDrift");
-    if(!reduced){var x=0;function move(){x-=.18;if(x<-1200)x=0;drift.style.transform="translate3d("+x+"px,0,0)";requestAnimationFrame(move)}requestAnimationFrame(move)}
-  }catch(error){fallback.classList.add("show");console.warn("liquidGL fallback",error)}
+  const pre=document.getElementById('pre'),bar=document.getElementById('prebar'),num=document.getElementById('prenum');
+  let p=0;
+  const tick=()=>{p=Math.min(100,p+Math.random()*26+12);bar.style.transform='scaleX('+(p/100)+')';num.textContent=String(Math.floor(p)).padStart(3,'0');
+    if(p<100)requestAnimationFrame(tick);else setTimeout(()=>{pre.classList.add('done');document.body.style.overflow=''},260)};
+  document.body.style.overflow='hidden';
+  requestAnimationFrame(tick);
+  setTimeout(()=>{pre.classList.add('done');document.body.style.overflow=''},2200);
+})();
+
+/* ============================================================ HERO：黑曜石方块光场（白光只照亮你碰到的地方） */
+(function(){
+  const c=document.getElementById('vox'),x=c.getContext('2d');
+  let W=0,H=0,dpr=1,S=40,cols=0,rows=0,ox=0,oy=0,t=0,alive=true;
+  const m={x:-9999,y:-9999,on:false};
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=c.clientWidth;H=c.clientHeight;
+    c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    S=W<700?30:(W<1100?40:46);
+    // 等距菱形格要盖满整个矩形画布：横向需 cols,rows 各 ≥ W/S，纵向需 cols+rows ≥ 4H/S
+    const n=Math.max(Math.ceil(W/S)+2,Math.ceil(2*H/S)+2);
+    cols=rows=n;
+    ox=W/2;oy=-S*0.6;
+  }
+  resize();addEventListener('resize',resize);
+  const hero=document.getElementById('hero');
+  hero.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;m.on=true});
+  hero.addEventListener('pointerleave',()=>{m.on=false});
+  const io=new IntersectionObserver(v=>{alive=v[0].isIntersecting},{threshold:0});
+  io.observe(hero);
+
+  function frame(){
+    if(alive){
+      t+=0.016;
+      x.clearRect(0,0,W,H);
+      // 缓慢游走的第二束光，让画面不死
+      const ax=ox+Math.cos(t*0.5)*W*0.32, ay=H*0.46+Math.sin(t*0.37)*H*0.18;
+      const R=Math.max(210,S*7), R2=R*R, R3=R2*0.7;
+      const tw=S*0.5, th=S*0.25;
+      for(let s=0;s<=cols+rows;s++){
+        for(let i=Math.max(0,s-rows);i<=Math.min(cols,s);i++){
+          const j=s-i;
+          const px=ox+(i-j)*tw, py=oy+(i+j)*th;
+          if(px<-S||px>W+S||py>H+S*2) continue;
+          let l=0;
+          if(m.on){const d1=px-m.x,d2=py-m.y;l=Math.exp(-(d1*d1+d2*d2)/R2)}
+          const d3=px-ax,d4=py-ay;
+          l=Math.min(1,l+Math.exp(-(d3*d3+d4*d4)/R3)*0.5);
+          const wave=Math.sin(i*0.55+t*1.1)*Math.cos(j*0.47-t*0.8);
+          if(l<0.03){                       // 没被照到的方块：只画一个极暗的顶面
+            const h0=3+wave*3;
+            x.fillStyle='rgb(9,9,9)';
+            x.beginPath();x.moveTo(px,py-th-h0);x.lineTo(px+tw,py-h0);x.lineTo(px,py+th-h0);x.lineTo(px-tw,py-h0);x.closePath();x.fill();
+            continue;
+          }
+          const h=3+wave*3+Math.pow(l,1.5)*118;
+          const v=(10+245*l)|0, vl=(v*0.52)|0, vr=(v*0.26)|0;
+          x.fillStyle='rgb('+v+','+v+','+v+')';
+          x.beginPath();x.moveTo(px,py-th-h);x.lineTo(px+tw,py-h);x.lineTo(px,py+th-h);x.lineTo(px-tw,py-h);x.closePath();x.fill();
+          x.fillStyle='rgb('+vl+','+vl+','+vl+')';
+          x.beginPath();x.moveTo(px-tw,py-h);x.lineTo(px,py+th-h);x.lineTo(px,py+th);x.lineTo(px-tw,py);x.closePath();x.fill();
+          x.fillStyle='rgb('+vr+','+vr+','+vr+')';
+          x.beginPath();x.moveTo(px,py+th-h);x.lineTo(px+tw,py-h);x.lineTo(px+tw,py);x.lineTo(px,py+th);x.closePath();x.fill();
+          x.strokeStyle='rgba(255,255,255,'+(0.04+0.5*l).toFixed(3)+')';x.lineWidth=1;
+          x.beginPath();x.moveTo(px,py-th-h);x.lineTo(px+tw,py-h);x.lineTo(px,py+th-h);x.lineTo(px-tw,py-h);x.closePath();x.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ============================================================ HERO：白光所照之处，方见文字 */
+(function(){
+  const h=document.getElementById('h1');
+  const set=(e)=>{const r=h.getBoundingClientRect();h.style.setProperty('--mx',(e.clientX-r.left)+'px');h.style.setProperty('--my',(e.clientY-r.top)+'px')};
+  addEventListener('pointermove',set,{passive:true});
+})();
+
+/* ============================================================ 滚动揭示 */
+(function(){
+  const io=new IntersectionObserver((v)=>{v.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+
+/* ============================================================ 数字滚动 */
+(function(){
+  const io=new IntersectionObserver(v=>{v.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,to=+el.dataset.count,dur=1500,t0=performance.now();
+    const run=(now)=>{const k=Math.min(1,(now-t0)/dur),e2=1-Math.pow(1-k,4);
+      el.textContent=Math.round(to*e2);if(k<1)requestAnimationFrame(run)};
+    requestAnimationFrame(run);io.unobserve(el);
+  })},{threshold:.4});
+  document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
+})();
+
+/* ============================================================ 工具箱：渲染 / 筛选 / 搜索 */
+(function(){
+  const box=document.getElementById('tools'),tabs=document.getElementById('tabs'),q=document.getElementById('q');
+  let tier='all',kw='';
+  box.innerHTML=TOOLS.map(([n,d,t])=>'<article class="tool '+TIER[t][1]+'" data-t="'+t+'" data-s="'+(n+d).toLowerCase()+'"><div class="n"><b>'+n+'</b><u>'+TIER[t][0]+'</u></div><p>'+d+'</p></article>').join('')+'<div class="empty" id="empty" style="display:none">没有匹配的工具</div>';
+  const cards=[...box.querySelectorAll('.tool')],empty=document.getElementById('empty');
+  function apply(){
+    let n=0;
+    cards.forEach(c=>{
+      const ok=(tier==='all'||c.dataset.t===tier)&&(!kw||c.dataset.s.includes(kw));
+      c.classList.toggle('hide',!ok);if(ok)n++;
+    });
+    empty.style.display=n?'none':'block';
+  }
+  tabs.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    tier=b.dataset.t;apply();
+  });
+  q.addEventListener('input',()=>{kw=q.value.trim().toLowerCase();apply()});
+  box.addEventListener('pointermove',e=>{
+    const c=e.target.closest('.tool');if(!c)return;
+    const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+})();
+
+/* ============================================================ 终端打字 */
+(function(){
+  function type(el){
+    // 逐段揭示：保留原始 HTML 结构（颜色 span），按字符推进
+    const parts=(el.innerHTML.replace(/<span class="caret"><\/span>/g,'')).match(/<[^>]+>|[^<]/g)||[];
+    el.innerHTML='';
+    let i=0;
+    const tick=()=>{
+      if(i>=parts.length){el.insertAdjacentHTML('beforeend','<span class="caret"></span>');return}
+      el.insertAdjacentHTML('beforeend',parts.slice(i,i+3).join(''));
+      i+=3;
+      setTimeout(tick,14);
+    };
+    tick();
+  }
+  const io=new IntersectionObserver(v=>{v.forEach(e=>{if(e.isIntersecting){type(e.target);io.unobserve(e.target)}})},{threshold:.25});
+  document.querySelectorAll('.term pre').forEach(p=>io.observe(p));
+})();
+
+/* ============================================================ 安全守护：按压才确认 */
+(function(){
+  const pad=document.getElementById('pad'),st=document.getElementById('padstate'),ring=document.getElementById('ring');
+  let locked=false,armed=false;
+  // 先自动触发一次锁定，演示「界面自己在动 → Lockdown」
+  const arm=()=>{armed=true;pad.classList.add('locked');st.textContent='LOCKDOWN · 等待真人按压';locked=true};
+  const io=new IntersectionObserver(v=>{v.forEach(e=>{if(e.isIntersecting){setTimeout(arm,1400);io.unobserve(e.target)}})},{threshold:.5});
+  io.observe(pad);
+  function press(e){
+    const r=pad.getBoundingClientRect();
+    ring.style.left=(e.clientX-r.left)+'px';ring.style.top=(e.clientY-r.top)+'px';
+    ring.style.marginLeft='-60px';ring.style.marginTop='-60px';
+    pad.classList.remove('press');void pad.offsetWidth;pad.classList.add('press');
+    if(locked){locked=false;pad.classList.remove('locked');st.textContent='已确认 · 真人按压';}
+    else{st.textContent='监测中 · 无人按压';}
+  }
+  pad.addEventListener('pointerdown',press);
+  pad.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press({clientX:pad.getBoundingClientRect().left+pad.offsetWidth/2,clientY:pad.getBoundingClientRect().top+pad.offsetHeight/2})}});
+})();
+
+/* ============================================================ 磁吸按钮 */
+(function(){
+  if(matchMedia('(pointer:coarse)').matches)return;
+  document.querySelectorAll('.mag').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+      b.style.transform='translate('+((e.clientX-r.left-r.width/2)*0.22)+'px,'+((e.clientY-r.top-r.height/2)*0.32)+'px)'});
+    b.addEventListener('pointerleave',()=>{b.style.transform=''});
+  });
+})();
+
+/* ============================================================ 菜单 */
+(function(){
+  const b=document.getElementById('burger'),m=document.getElementById('menu');
+  b.addEventListener('click',()=>m.classList.toggle('on'));
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>m.classList.remove('on')));
+})();
+
+/* ============================================================ 3D 舞台：bbmodel → three.js，方块飞入拼装 / 爆炸 / 线框 / 拖拽 */
+(function(){
+  const M=window.MW_STREET, THREE=window.THREE;
+  const cv=document.getElementById('gl');
+  if(!M||!THREE||!cv) return;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D2R=Math.PI/180;
+
+  /* ---------- 贴图（bbmodel 的 faces[].texture 是 textures 数组下标，不是 id） ---------- */
+  const texByI={}, matByI={};
+  M.tex.forEach(t=>{
+    const img=new Image();
+    const tex=new THREE.Texture(img);
+    img.onload=()=>{tex.needsUpdate=true};
+    img.src=t.src;
+    tex.magFilter=THREE.NearestFilter; tex.minFilter=THREE.NearestFilter;
+    tex.generateMipmaps=false; tex.flipY=false;
+    tex.colorSpace=THREE.SRGBColorSpace;
+    tex.userData={w:t.w,h:t.h};
+    texByI[t.i]=tex;
+    matByI[t.i]=new THREE.MeshStandardMaterial({map:tex,roughness:.82,metalness:.04,side:THREE.DoubleSide,alphaTest:.5});
+  });
+  const fallback=new THREE.MeshStandardMaterial({color:0x9a9a9a,roughness:.85,side:THREE.DoubleSide});
+  const wireMat=new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.5});
+
+  /* ---------- 单个方块 → BufferGeometry ---------- */
+  // bbmodel free 格式：每个面 uv = [u1,v1,u2,v2]（像素，v 自上而下）
+  // 顶点一律按「从外面看逆时针」给出，法线才朝外；U 里 0/1 表示取 u1/u2、v1/v2
+  const UV_A=[[0,1],[1,1],[1,0],[0,0]], UV_B=[[0,0],[1,0],[1,1],[0,1]];
+  function faceQuad(face,x1,y1,z1,x2,y2,z2){
+    switch(face){
+      case 'north': return {P:[[x2,y1,z1],[x1,y1,z1],[x1,y2,z1],[x2,y2,z1]],U:UV_A};
+      case 'south': return {P:[[x1,y1,z2],[x2,y1,z2],[x2,y2,z2],[x1,y2,z2]],U:UV_A};
+      case 'west':  return {P:[[x1,y1,z1],[x1,y1,z2],[x1,y2,z2],[x1,y2,z1]],U:UV_A};
+      case 'east':  return {P:[[x2,y1,z2],[x2,y1,z1],[x2,y2,z1],[x2,y2,z2]],U:UV_A};
+      case 'up':    return {P:[[x1,y2,z2],[x2,y2,z2],[x2,y2,z1],[x1,y2,z1]],U:UV_A};
+      default:      return {P:[[x1,y1,z1],[x2,y1,z1],[x2,y1,z2],[x1,y1,z2]],U:UV_B};   // down
+    }
+  }
+  function buildCube(c){
+    const pos=[],uv=[],idx=[],grp={};
+    let n=0;
+    const [x1,y1,z1]=c.f,[x2,y2,z2]=c.t;
+    for(const key in c.fa){
+      const f=c.fa[key];
+      const {P,U}=faceQuad(key,x1,y1,z1,x2,y2,z2);
+      const tid=(f.texture===undefined||f.texture===null)?null:f.texture;
+      const tex=(tid!==null&&texByI[tid])?texByI[tid]:null;
+      const uvw=tex?tex.userData.w:16, uvh=tex?tex.userData.h:16;
+      const uvArr=f.uv||[0,0,uvw,uvh];
+      const u1=uvArr[0]/uvw, v1=uvArr[1]/uvh, u2=uvArr[2]/uvw, v2=uvArr[3]/uvh;
+      const g=grp[tid]===undefined?(grp[tid]=n++):grp[tid];
+      // 面旋转（0/90/180/270）：把 UV 四角整体转一下
+      const rot=((f.rotation||0)/90|0)&3;
+      for(let i=0;i<4;i++){
+        const q=U[(i+rot)&3];
+        pos.push(P[i][0],P[i][1],P[i][2]);
+        uv.push(q[0]?u2:u1, q[1]?v2:v1);
+      }
+      const b=g*4;
+      idx.push(b,b+1,b+2, b,b+2,b+3);
+    }
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    geo.setIndex(idx);
+    geo.clearGroups();
+    const keys=Object.keys(grp);
+    keys.forEach(k=>{ geo.addGroup(grp[k]*6,6, keys.indexOf(k)); });
+    geo.userData.texKeys=keys.map(k=>k==='null'||k===null?null:Number(k));
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  /* ---------- 场景 ---------- */
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+  renderer.setClearColor(0x000000,0);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(32,1,1,4000);
+
+  const [bx1,by1,bz1,bx2,by2,bz2]=M.box;
+  const center=new THREE.Vector3((bx1+bx2)/2,(by1+by2)/2,(bz1+bz2)/2);
+  const size=new THREE.Vector3(bx2-bx1,by2-by1,bz2-bz1);
+  const radius=size.length()/2;
+
+  const root=new THREE.Group(); scene.add(root);
+  root.position.copy(center).multiplyScalar(-1);
+
+  // 光：只有白。key + 轮廓光 + 一盏绕着走的点光
+  scene.add(new THREE.AmbientLight(0xffffff,0.34));
+  const key=new THREE.DirectionalLight(0xffffff,2.3); key.position.set(180,260,240); scene.add(key);
+  const rim=new THREE.DirectionalLight(0xffffff,1.9); rim.position.set(-260,90,-220); scene.add(rim);
+  const orb=new THREE.PointLight(0xffffff,26000,0,2); scene.add(orb);
+
+  /* ---------- 展开层级树，累积矩阵 ---------- */
+  const cubes=[];
+  let groupCount=0;
+  function walk(nodes,parent){
+    nodes.forEach(nd=>{
+      if(nd.c){
+        const c=M.cubes[nd.c]; if(!c) return;
+        const geo=buildCube(c);
+        const mats=geo.userData.texKeys.map(k=>(k===null||matByI[k]===undefined)?fallback:matByI[k]);
+        const mesh=new THREE.Mesh(geo,mats);
+        const m=new THREE.Matrix4();
+        const o=c.o||[0,0,0], r=c.r||[0,0,0];
+        m.makeTranslation(o[0],o[1],o[2]);
+        m.multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(r[0]*D2R,r[1]*D2R,r[2]*D2R,'ZYX')));
+        m.multiply(new THREE.Matrix4().makeTranslation(-o[0],-o[1],-o[2]));
+        mesh.applyMatrix4(m);
+        // 关键：记住方块「装配完成后」的真实变换，动画只在它之上做偏移，绝不覆盖
+        mesh.userData.fp=mesh.position.clone();
+        mesh.userData.fq=mesh.quaternion.clone();
+        mesh.userData.fs=mesh.scale.clone();
+        parent.add(mesh);
+        cubes.push(mesh);
+      }else{
+        groupCount++;
+        const g=new THREE.Group();
+        const o=nd.o||[0,0,0], r=nd.r||[0,0,0];
+        const m=new THREE.Matrix4();
+        m.makeTranslation(o[0],o[1],o[2]);
+        m.multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(r[0]*D2R,r[1]*D2R,r[2]*D2R,'ZYX')));
+        m.multiply(new THREE.Matrix4().makeTranslation(-o[0],-o[1],-o[2]));
+        g.applyMatrix4(m);
+        parent.add(g);
+        walk(nd.ch,g);
+      }
+    });
+  }
+  walk(M.tree,root);
+
+  // 每个方块的世界中心（用于飞入方向与爆炸方向）
+  root.updateMatrixWorld(true);
+  const pq=new THREE.Quaternion(), ipq=new THREE.Quaternion();
+  cubes.forEach((m,i)=>{
+    const bb=new THREE.Box3().setFromObject(m);
+    const c=bb.getCenter(new THREE.Vector3());
+    m.userData.center=c.clone().sub(center);      // 相对模型中心的偏移（世界空间）
+    const d=c.distanceTo(center);
+    const dir=c.clone().sub(center);
+    if(dir.lengthSq()<1e-6) dir.set(0,1,0);
+    dir.normalize();
+    // 父节点可能带旋转：把世界方向换算到父空间，偏移才不会歪
+    m.parent.getWorldQuaternion(pq); ipq.copy(pq).invert();
+    const rnd=(a,b)=>a+(Math.random()*(b-a));
+    m.userData.dirL=dir.clone().applyQuaternion(ipq);
+    m.userData.fromL=new THREE.Vector3(
+      dir.x*rnd(360,700)+rnd(-90,90),
+      dir.y*rnd(360,700)+rnd(140,420),
+      dir.z*rnd(360,700)+rnd(-90,90)).applyQuaternion(ipq);
+    m.userData.rotFromQ=new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(rnd(-3,3),rnd(-3,3),rnd(-3,3)));
+    m.userData.delay=Math.min(1,0.05+d/radius*0.55)+rnd(0,0.08);
+    m.userData.seed=rnd(0,1);
+    m.userData.order=i;
+  });
+
+  /* ---------- 状态 ---------- */
+  const S={assemble:0,explode:0,wire:false,spin:true,drag:false,ry:-0.55,rx:0.16,ty:-0.55,tx:0.16,px:0,py:0,vis:false,exit:0};
+  const hudState=document.getElementById('hudState');
+  const hudCubes=document.getElementById('hudCubes');
+  const hudGroups=document.getElementById('hudGroups');
+  const hudTex=document.getElementById('hudTex');
+  if(hudCubes)hudCubes.textContent=cubes.length;
+  if(hudGroups)hudGroups.textContent=groupCount;
+  if(hudTex)hudTex.textContent=M.tex.length;
+
+  const easeOut=t=>1-Math.pow(1-t,3);
+  const easeInOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+  function resize(){
+    const w=cv.clientWidth||1,h=cv.clientHeight||1;
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h;
+    // 竖屏把相机拉远，并把模型往上抬，给底部文案让位
+    const narrow=w/h<0.85;
+    const fit=radius/Math.sin((camera.fov*D2R)/2);
+    const k=narrow?1.32:(camera.aspect<1.2?1.12:1);
+    camera.position.set(0,0,fit*k*1.18);
+    camera.near=1;camera.far=fit*k*4;
+    camera.updateProjectionMatrix();
+    root.position.set(-center.x,-center.y+(narrow?radius*0.34:radius*0.06),-center.z);
+  }
+  resize();addEventListener('resize',resize);
+
+  /* ---------- 交互 ---------- */
+  let lastX=0,lastY=0;
+  cv.addEventListener('pointerdown',e=>{S.drag=true;lastX=e.clientX;lastY=e.clientY;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{
+    if(!S.drag)return;
+    S.ty+=(e.clientX-lastX)*0.008; S.tx+=(e.clientY-lastY)*0.006;
+    S.tx=Math.max(-1.1,Math.min(1.1,S.tx));
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  const end=e=>{S.drag=false;try{cv.releasePointerCapture(e.pointerId)}catch(_){}};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+
+  const btns=document.getElementById('stageBtns');
+  if(btns)btns.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const m=b.dataset.m;
+    if(m==='assemble'){S.explodeT=0;S.assemble=0;}
+    else if(m==='explode'){S.explodeT=S.explodeT>0.5?0:1;}
+    else if(m==='wire'){S.wire=!S.wire;b.classList.toggle('on',S.wire);}
+    else if(m==='spin'){S.spin=!S.spin;b.classList.toggle('on',S.spin);}
+    if(m==='assemble'||m==='explode'){
+      btns.querySelectorAll('button').forEach(x=>{
+        if(x.dataset.m==='assemble')x.classList.toggle('on',m==='assemble');
+        if(x.dataset.m==='explode')x.classList.toggle('on',m==='explode');
+      });
+    }
+  });
+  S.explodeT=0;
+
+  const io=new IntersectionObserver(v=>{
+    S.vis=v[0].isIntersecting;
+    if(S.vis&&S.assemble===0&&!S.started){S.started=true;}
+  },{threshold:.12});
+  io.observe(document.getElementById('street'));
+
+  /* ---------- 主循环 ---------- */
+  let t=0,last=performance.now();
+  function frame(now){
+    const dt=Math.min(0.05,(now-last)/1000); last=now;
+    if(S.vis){
+      t+=dt;
+      // 进场：拼装进度
+      if(S.assemble<1) S.assemble=Math.min(1,S.assemble+dt*(calm?4:0.42));
+      // 爆炸目标
+      S.explode+=(S.explodeT-S.explode)*Math.min(1,dt*3.2);
+      // 退场：离开这一屏时散开
+      S.exit+=((S.vis?0:1)-S.exit)*Math.min(1,dt*2.4);
+
+      if(S.spin&&!S.drag&&!calm) S.ty+=dt*0.22;
+      S.ry+=(S.ty-S.ry)*Math.min(1,dt*7);
+      S.rx+=(S.tx-S.rx)*Math.min(1,dt*7);
+
+      root.rotation.set(S.rx,S.ry,0);
+
+      const a=S.assemble, ex=S.explode, out=S.exit;
+      for(let i=0;i<cubes.length;i++){
+        const m=cubes[i], u=m.userData;
+        const k=Math.max(0,Math.min(1,(a-u.delay)/0.42));
+        const e=easeOut(k);
+        const sc=0.02+0.98*e;
+        // 爆炸：沿中心方向推开；退场：再远一点并缩没
+        const push=ex*(radius*0.85)*(0.55+u.seed*0.9)+out*(radius*2.4);
+        const off=1-e;
+        m.position.set(
+          u.fp.x+u.fromL.x*off+u.dirL.x*push,
+          u.fp.y+u.fromL.y*off+u.dirL.y*push,
+          u.fp.z+u.fromL.z*off+u.dirL.z*push);
+        m.quaternion.copy(u.rotFromQ).slerp(u.fq,e);
+        m.scale.copy(u.fs).multiplyScalar(sc*(1-out*0.85));
+        m.visible=sc>0.021;
+      }
+
+      // 绕行的白光
+      const R=radius*1.7;
+      orb.position.set(Math.cos(t*0.7)*R,Math.sin(t*0.5)*radius*0.9+radius*0.2,Math.sin(t*0.7)*R);
+      orb.intensity=26000*(0.75+0.25*Math.sin(t*1.7));
+
+      renderer.render(scene,camera);
+
+      if(hudState){
+        hudState.textContent = out>0.5 ? '退场' : (a<1 ? '拼装中 '+Math.round(a*100)+'%' : (ex>0.5?'爆炸视图':'就绪'));
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // 线框切换
+  const origMats=cubes.map(m=>m.material);
+  let wireOn=false;
+  setInterval(()=>{
+    if(S.wire!==wireOn){
+      wireOn=S.wire;
+      cubes.forEach((m,i)=>{ m.material = wireOn ? wireMat : origMats[i]; });
+    }
+  },120);
+
+  // 暴露给外部（调试 / 截图）
+  window.MW_STAGE={S,cubes,scene,camera,renderer,root};
+})();
+
+
+/* ============================================================ 3D 倾斜：卡片跟着指针转 */
+(function(){
+  if(matchMedia('(pointer:coarse)').matches)return;
+  const SEL='.tool,.stack .card,.credits .c,.curves,.shot';
+  document.addEventListener('pointermove',e=>{
+    const el=e.target.closest(SEL);if(!el)return;
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
+    el.style.setProperty('--rx',(-y*10).toFixed(2)+'deg');
+    el.style.setProperty('--ry',(x*12).toFixed(2)+'deg');
+  },{passive:true});
+  document.addEventListener('pointerout',e=>{
+    const el=e.target.closest(SEL);if(!el||el.contains(e.relatedTarget))return;
+    el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');
+  });
+})();
+
+/* ============================================================ 光尘：空气里的白点，慢慢飘 */
+(function(){
+  const c=document.getElementById('motes'); if(!c) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const x=c.getContext('2d');
+  let W=0,H=0,dpr=1,ps=[];
+  function init(){
+    dpr=Math.min(devicePixelRatio||1,2);
+    W=innerWidth;H=innerHeight;
+    c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(90,Math.max(36,W*H/22000)));
+    ps=Array.from({length:n},()=>({
+      x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*1.5+.4,
+      vx:(Math.random()-.5)*.16,vy:-Math.random()*.26-.05,
+      a:Math.random()*.5+.12,
+      ph:Math.random()*6.28,sp:Math.random()*.02+.006
+    }));
+  }
+  init();addEventListener('resize',init);
+  let t=0;
+  (function loop(){
+    t+=.016;
+    x.clearRect(0,0,W,H);
+    for(const p of ps){
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.y<-6){p.y=H+6;p.x=Math.random()*W}
+      if(p.x<-6)p.x=W+6; if(p.x>W+6)p.x=-6;
+      const al=p.a*(.45+.55*Math.sin(t*p.sp*60+p.ph));
+      x.fillStyle='rgba(255,255,255,'+al.toFixed(3)+')';
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.2832);x.fill();
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ============================================================ 翻页引擎：章节导航 · 进度光条 · 视差 · 进页扫光 · 字带 · 指针白光 */
+(function(){
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const secs=[...document.querySelectorAll('[data-sec]')];
+  const dots=document.getElementById('dots');
+  const progi=document.getElementById('progi');
+  const marq=document.getElementById('marq');
+  const hero=document.getElementById('hero'), h1=document.getElementById('h1');
+  const bleedImg=document.querySelector('.bleed img');
+  const chaps=[...document.querySelectorAll('.chap')];
+  const shots=[...document.querySelectorAll('.shot img')];
+  const cur=document.getElementById('cur');
+  const lerp=(a,b,k)=>a+(b-a)*k;
+
+  /* ---- 章节导航点 ---- */
+  secs.forEach(s=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.setAttribute('aria-label','跳到 '+s.dataset.name);
+    b.innerHTML='<span>'+s.dataset.name+'</span>';
+    b.addEventListener('click',()=>s.scrollIntoView({behavior:'smooth',block:'start'}));
+    dots.appendChild(b);
+  });
+  const dotBtns=[...dots.children];
+
+  /* ---- 标题：逐行从遮罩里升起 ---- */
+  document.querySelectorAll('.sec h2, .bleed h2').forEach(h=>{
+    h.innerHTML=h.innerHTML.split(/<br\s*\/?>/i)
+      .map(l=>'<span class="ln"><span class="in">'+l+'</span></span>').join('');
+  });
+  const h2io=new IntersectionObserver(v=>v.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('on');h2io.unobserve(e.target)}
+  }),{threshold:.2,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.sec h2, .bleed h2').forEach(h=>h2io.observe(h));
+
+  /* ---- 工具卡：进场级联，筛选后重新级联 ---- */
+  const box=document.getElementById('tools');
+  const cards=box?[...box.querySelectorAll('.tool')]:[];
+  function cascade(){
+    const vis=cards.filter(c=>!c.classList.contains('hide'));
+    vis.forEach((c,i)=>c.style.transitionDelay=Math.min(i*15,340)+'ms');
+    box.classList.remove('in'); void box.offsetWidth; box.classList.add('in');
+    setTimeout(()=>cards.forEach(c=>c.style.transitionDelay=''),1100);
+  }
+  if(box){
+    const tio=new IntersectionObserver(v=>v.forEach(e=>{if(e.isIntersecting){cascade();tio.unobserve(e.target)}}),{threshold:.04});
+    tio.observe(box);
+    setTimeout(()=>box.classList.add('in'),2600);   // 兜底：IO 没触发也不让卡片一直透明
+    document.getElementById('tabs').addEventListener('click',()=>setTimeout(cascade,0));
+    document.getElementById('q').addEventListener('input',()=>setTimeout(cascade,0));
+  }
+
+  /* ---- 指针白光 ---- */
+  let px=0,py=0,cx=0,cy=0,pon=false;
+  addEventListener('pointermove',e=>{
+    px=e.clientX;py=e.clientY;
+    if(!pon){pon=true;cx=px;cy=py;cur.classList.add('on')}
+  },{passive:true});
+  addEventListener('pointerleave',()=>{pon=false;cur.classList.remove('on')});
+  document.addEventListener('mouseover',e=>{
+    cur.classList.toggle('hot',!!e.target.closest('a,button,.tool,.pad,.chip,.shot'));
+  });
+
+  /* ---- 键盘翻页：方向键 / PageUp·PageDown / 空格 / Home·End ---- */
+  const go=d=>{
+    const i=Math.max(0,Math.min(secs.length-1,active+d));
+    secs[i].scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  addEventListener('keydown',e=>{
+    if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    const k=e.key;
+    if(k==='ArrowDown'||k==='PageDown'||k===' '||k==='Spacebar'){e.preventDefault();go(1)}
+    else if(k==='ArrowUp'||k==='PageUp'){e.preventDefault();go(-1)}
+    else if(k==='Home'){e.preventDefault();go(-99)}
+    else if(k==='End'){e.preventDefault();go(99)}
+  });
+
+  /* ---- 主循环 ---- */
+  let sy=scrollY, active=-1, t=0;
+  function tick(){
+    t+=0.016;
+    const ty=scrollY, vh=innerHeight;
+    sy=lerp(sy,ty,0.14); if(Math.abs(ty-sy)<0.05) sy=ty;
+
+    // 进度光条
+    const max=document.documentElement.scrollHeight-vh;
+    progi.style.transform='scaleX('+(max>0?Math.min(1,ty/max):0)+')';
+
+    if(!calm){
+      // 首屏退场：标题上移、收小、淡出
+      const hp=Math.min(1,ty/vh);
+      if(hp<1.02){
+        h1.style.transform='translate3d(0,'+(-hp*80)+'px,0) scale('+(1-hp*0.1)+')';
+        h1.style.opacity=String(1-hp*0.9);
+      }
+      // 满屏图视差
+      if(bleedImg){
+        const r=bleedImg.parentElement.getBoundingClientRect();
+        const p=(r.top+r.height/2-vh/2)/vh;
+        bleedImg.style.transform='translate3d(0,'+(p*-80)+'px,0) scale(1.08)';
+      }
+      // 章节大号数字横向漂移（reveal 现在走 translate，这里用 transform 不打架）
+      chaps.forEach(c=>{
+        const r=c.getBoundingClientRect();
+        if(r.bottom<-300||r.top>vh+300) return;
+        c.style.transform='translate3d('+((r.top+r.height/2-vh/2)/vh*-130).toFixed(1)+'px,0,0)';
+      });
+      // 截图轻微视差
+      shots.forEach(im=>{
+        const r=im.getBoundingClientRect();
+        if(r.bottom<-300||r.top>vh+300) return;
+        im.style.translate='0 '+((r.top+r.height/2-vh/2)/vh*46).toFixed(1)+'px';
+      });
+      // 字带：跟滚动走，静止时轻微呼吸
+      if(marq){
+        const r=marq.parentElement.getBoundingClientRect();
+        const p=(r.top+r.height/2-vh/2)/vh;
+        marq.style.transform='translate3d('+(p*-300+Math.sin(t*0.5)*14).toFixed(1)+'px,0,0)';
+      }
+    }
+
+    // 当前章节 → 导航点 + 进页扫光
+    let idx=0;
+    for(let i=0;i<secs.length;i++){
+      if(secs[i].getBoundingClientRect().top<=vh*0.5) idx=i;
+    }
+    if(idx!==active){
+      if(active>=0) secs[active].classList.remove('flash');
+      active=idx;
+      if(idx>0 && !calm){
+        secs[idx].classList.remove('flash'); void secs[idx].offsetWidth;
+        secs[idx].classList.add('flash');
+      }
+      dotBtns.forEach((b,i)=>b.classList.toggle('on',i===idx));
+      // 左下角章节 HUD
+      const cn=document.getElementById('chapN'), ct=document.getElementById('chapT');
+      if(cn&&ct){
+        cn.textContent=String(idx+1).padStart(2,'0');
+        ct.textContent=secs[idx].dataset.name;
+        ct.style.animation='none'; void ct.offsetWidth; ct.style.animation='';
+      }
+    }
+
+    // 指针白光跟随
+    if(pon){cx=lerp(cx,px,0.16);cy=lerp(cy,py,0.16);cur.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)'}
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
+</script>
+
+<style>
+/* ── 章节水印序号：巨大的描边数字，随滚动缓慢上移 ── */
+.wm{position:absolute;right:0;bottom:0;z-index:0;pointer-events:none;user-select:none;
+  font-family:var(--disp,"Unbounded","Noto Sans SC",sans-serif);font-weight:900;
+  font-size:clamp(150px,26vw,420px);line-height:.78;letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.075);
+  will-change:transform;transform:translate3d(0,var(--wy,0px),0)}
+/* ── 回到顶部：外圈是全站滚动进度 ── */
+#btt{position:fixed;right:var(--pad,24px);bottom:88px;z-index:46;width:46px;height:46px;border-radius:999px;
+  display:grid;place-items:center;cursor:pointer;
+  background:rgba(0,0,0,.5);border:1px solid var(--line,rgba(255,255,255,.14));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  opacity:0;visibility:hidden;translate:0 14px;
+  transition:opacity .5s,translate .6s var(--ease,cubic-bezier(.16,1,.3,1)),visibility .5s,border-color .3s}
+#btt.on{opacity:1;visibility:visible;translate:0 0}
+#btt:hover{border-color:rgba(255,255,255,.45)}
+#btt svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
+#btt svg circle{fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:132;stroke-dashoffset:132}
+#btt i{width:9px;height:9px;border-left:1.5px solid #fff;border-top:1.5px solid #fff;rotate:45deg;translate:0 2px}
+@media(max-width:900px){#btt{bottom:74px;width:42px;height:42px}}
+</style>
+
+<button id="btt" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21"/></svg><i></i>
+</button>
+
+<script>
+(function(){
+'use strict';
+var secs=[].slice.call(document.querySelectorAll('[data-sec]'));
+/* 给每个章节挂一个水印序号 */
+secs.forEach(function(s,i){
+  if(getComputedStyle(s).position==='static')s.style.position='relative';
+  var w=document.createElement('span');
+  w.className='wm'; w.setAttribute('aria-hidden','true');
+  w.textContent=String(i+1).padStart(2,'0');
+  s.appendChild(w); s._wm=w;
+});
+
+var btt=document.getElementById('btt');
+var ring=btt.querySelector('circle');
+var C=132;
+function onScroll(){
+  var max=document.documentElement.scrollHeight-innerHeight;
+  var p=max>0?scrollY/max:0;
+  ring.style.strokeDashoffset=(C*(1-p)).toFixed(1);
+  btt.classList.toggle('on',scrollY>innerHeight*0.9);
+  /* 水印视差：越靠近视口中心越靠上 */
+  var vh=innerHeight;
+  for(var i=0;i<secs.length;i++){
+    var s=secs[i]; if(!s._wm)continue;
+    var r=s.getBoundingClientRect();
+    if(r.bottom<-200||r.top>vh+200)continue;
+    var k=(r.top+r.height/2-vh/2)/vh;
+    s._wm.style.setProperty('--wy',(k*120).toFixed(1)+'px');
+  }
 }
-window.addEventListener("load",function(){setTimeout(initLiquidGL,120)});
-update();
+var tick=false;
+addEventListener('scroll',function(){
+  if(tick)return; tick=true;
+  requestAnimationFrame(function(){tick=false;onScroll()});
+},{passive:true});
+addEventListener('resize',onScroll);
+onScroll();
+
+btt.addEventListener('click',function(){
+  scrollTo({top:0,behavior:'smooth'});
+});
 })();
 </script>
+
 </body>
 </html>
