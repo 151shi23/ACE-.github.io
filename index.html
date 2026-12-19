@@ -162,6 +162,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #menu a{font-family:var(--disp);font-weight:700;font-size:clamp(30px,8vw,64px);letter-spacing:-.02em;padding:6px 0;color:var(--dim);transition:color .3s,transform .5s var(--ease)}
 #menu a:hover{color:#fff;transform:translateX(14px)}
 
+
+/* 顶栏「文档」互跳按钮（与导航胶囊同款，强调色描边） */
+.nav a.lk-doc{border:1px solid rgba(255,255,255,.26);font-weight:500;color:#fff}
+.nav a.lk-doc span{font-size:10px;opacity:.7;margin-left:2px}
+.nav a.lk-doc:hover{background:#fff;color:#000;border-color:#fff}
 /* ============================================================ 5. 通用排版 */
 .wrap{position:relative;z-index:3;padding:0 var(--pad);max-width:1440px;margin:0 auto}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--dim2);display:flex;align-items:center;gap:12px}
@@ -604,6 +609,7 @@ footer .wm{font-family:var(--disp);font-weight:900;font-size:clamp(64px,18vw,280
   <a class="lk" href="#vault">工具箱</a>
   <a class="lk" href="#cloud">云控</a>
   <a class="lk" href="#stack">底座</a>
+  <a class="lk lk-doc" href="https://151shi23.github.io/AshenFlameFoundry-Docs/" target="_blank" rel="noopener">文档<span aria-hidden="true">↗</span></a>
   <button class="burger" id="burger" aria-label="菜单">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 5h12M2 11h12"/></svg>
   </button>
@@ -613,7 +619,7 @@ footer .wm{font-family:var(--disp);font-weight:900;font-size:clamp(64px,18vw,280
 
 <div id="menu">
   <a href="#light">光影</a><a href="#cut">剪辑</a><a href="#render">渲染</a><a href="#guard">安全</a>
-  <a href="#ai">AI</a><a href="#vault">工具箱</a><a href="#cloud">云控</a><a href="#stack">底座</a><a href="#dl">下载</a>
+  <a href="#ai">AI</a><a href="#vault">工具箱</a><a href="#cloud">云控</a><a href="#stack">底座</a><a href="https://151shi23.github.io/AshenFlameFoundry-Docs/" target="_blank" rel="noopener">文档</a><a href="#dl">下载</a>
 </div>
 
 <main id="top">
